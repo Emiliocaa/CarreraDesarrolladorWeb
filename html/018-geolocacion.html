@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de Geolocalización en HTML5</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1 { color: #1976d2; }
+    .explicacion { background: #e3f2fd; padding: 10px; border-radius: 6px; margin-bottom: 20px; }
+    #mapa { width: 100%; max-width: 400px; height: 250px; border: 2px solid #1976d2; border-radius: 6px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo de Geolocalización en HTML5</h1>
+  <div class="explicacion">
+    La API de Geolocalización permite obtener la ubicación del usuario (latitud y longitud) si este da permiso.<br>
+    <strong>Importante:</strong> Solo funciona en sitios seguros (https o localhost) y el usuario debe aceptar compartir su ubicación.
+  </div>
+  <button onclick="obtenerUbicacion()">Obtener mi ubicación</button>
+  <div id="resultado"></div>
+  <div id="mapa"></div>
+  <script>
+    function obtenerUbicacion() {
+      const resultado = document.getElementById('resultado');
+      const mapa = document.getElementById('mapa');
+      // Verifica si el navegador soporta geolocalización
+      if (navigator.geolocation) {
+        resultado.textContent = 'Buscando ubicación...';
+        navigator.geolocation.getCurrentPosition(mostrarPosicion, mostrarError);
+      } else {
+        resultado.textContent = 'La geolocalización no es soportada por este navegador.';
+      }
+    }
+
+    function mostrarPosicion(posicion) {
+      const lat = posicion.coords.latitude;
+      const lon = posicion.coords.longitude;
+      document.getElementById('resultado').innerHTML =
+        `<strong>Latitud:</strong> ${lat}<br><strong>Longitud:</strong> ${lon}`;
+      // Mostrar un mapa estático de Google Maps
+      document.getElementById('mapa').innerHTML =
+        `<img src="https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lon}&zoom=15&size=400x250&markers=color:red%7C${lat},${lon}&key=YOUR_API_KEY" alt="Mapa de tu ubicación" width="400" height="250">`;
+    }
+
+    function mostrarError(error) {
+      let mensaje = '';
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          mensaje = 'El usuario denegó la solicitud de geolocalización.';
+          break;
+        case error.POSITION_UNAVAILABLE:
+          mensaje = 'La información de ubicación no está disponible.';
+          break;
+        case error.TIMEOUT:
+          mensaje = 'La solicitud para obtener la ubicación ha expirado.';
+          break;
+        default:
+          mensaje = 'Ha ocurrido un error desconocido.';
+      }
+      document.getElementById('resultado').textContent = mensaje;
+      document.getElementById('mapa').innerHTML = '';
+    }
+  </script>
+  <p><strong>Nota:</strong> Para ver el mapa, debes obtener una API Key de Google Maps y reemplazar <code>YOUR_API_KEY</code> en el código.</p>
+</body>
+</html>

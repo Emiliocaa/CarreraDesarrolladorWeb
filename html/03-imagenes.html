@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+        <img src="./img/Ferrari1.jpg" alt="imagen" width="100" height="70" title="img-Ferrari">
+        <br>
+        <p><img src="./img/Ferrari1.jpg" alt="imagen" float="right" width="100" height="70" title="img-Ferrari">la imagen flotara hacia  la derecha  del  texto
+             </p>
+       
+             <br>
+        <p><img src="./img/Ferrari1.jpg" alt="imagen" float="left"  width="100" height="70" title="img-Ferrari"> la imagen flotara hacia  la izquierda  del  texto </p>
+        <br>
+        <p><img src="./img/imgv2/Ferrari2.jpg" alt="imagen" style="float:right;width: 200px;height: 100px;">la imagen flotara a la izquierda del texto</p>
+        <br>
+        <p><img src="./img/imgv2/Ferrari2.jpg" alt="imagen" style="max-width:100%;height:auto;">la imagen flotara a la izquierda del texto</p>
+        <br>
+        <p><img src="./img/imgv2/Ferrari2.jpg" alt="imagen" style="width:100%;">la imagen flotara a la izquierda del texto</p>
+        
+        <br><br><br>
+        <h2>Map sistema deteccion elementos dentro imagen</h2>
+        <img src="./img/workplace.jpg" alt="Workplace" usemap="#workmap">
+        <map name="workmap">
+            <area shape="rect" coords="34,44,270,350" alt="Computer" href="https://www.example.com/computer">
+            <area shape="circle" coords="337,300,44" alt="cup" href="https://www.example.com/phone">
+            <area shape="poly" coords="290,172,333,250,300,330,250,300,200,330,170,250,220,172" alt="phone" href="https://www.example.com/cup">
+        </map>
+        <br><br><br>
+        <h2>Background Image</h2>
+        <p>A background image for a p element:</p>
+        <p style="background-image: url('./img/workplace.jpg');">
+            You can specify background images<br>
+            for any visible HTML element.<br>
+            In this example, the background image<br>
+            is specified for a p element.<br>
+            By default, the background-image<br>
+            will repeat itself in the direction(s)<br>
+            where it is smaller than the element<br>
+            where it is specified. Try resizing the<br>
+            browser window to see how the<br>
+            background image behaves.
+        </p>
+        <br><br>
+        <h2>Picture element</h2>
+        <picture>
+            <source media="(min-width: 800px)" srcset="./img/imgv2/Ferrari2.jpg">
+            <source media="(min-width: 400px)" srcset="./img/Ferrari1.jpg">
+            <img src="./img/workplace.jpg" alt="Ferrari Car" style="width:auto;">
+        </picture>
+        
+
+
+    
+    
+</body>
+</html>

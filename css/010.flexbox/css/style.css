@@ -1,0 +1,64 @@
+body {
+    /*--rojo variable*/
+    --rojo: red;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+.caja   {
+    flex-grow: 1;/*lo que hace es adaptar las cajas a un mismo tamaño y hacerlas responsive*/
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    border: 4px solid #222;
+    margin: 10px;
+    background: gray;
+
+}
+
+#layout {
+    display: flex;/*esto es como un float left, no necesitamos clearfix*/
+    display: inline-flex;/*es como colocar un margin 0 auto, me coloca todos los elementos en el centro*/
+    flex-direction: row;/*se colocan como una fila*/
+    flex-direction: column;/*se colocan como una columna*/
+    flex-direction: row-reverse;
+    flex-direction: column-reverse;
+    flex-wrap: wrap;/*cuando llega al maximo de la vista crea una nueva fila, evitando el scroll*/
+    flex-flow: row wrap;
+    flex-flow: column wrap;
+    justify-content: start;/*se ordenan los elementos a la izquierda*/
+    justify-content: end;/*se ordenan los elementos a la derecha*/
+    justify-content: center;
+    justify-content: space-evenly;/*el primer y ultimo elemento se pegan a los extremos izquierda y derecha*/
+    justify-content: space-around;
+    justify-content: space-between;
+    height: 600px;
+    align-items: center;/*ubico las cajas en el centro de layout*/
+    align-items: flex-end;/*ubico las cajas en el final del layout*/
+    align-items: start;/*ubica las cajas en el principio del layout*/
+    border: 3px solid black;
+    padding: 5px;
+}
+
+.red  {
+    order: 4;
+    flex-grow: 3;/*propiedad para hacer crecer la caja y siempre busca adaptarse con las demas cajas*/
+    background:var(--rojo) ;
+}
+
+.green {
+    order: 2;
+    flex-grow: 2;
+    background: green;
+}
+.azul {
+    order: 1;
+    align-self: center;/*movemos el elemento al centro*/
+    background: blue;
+}
+.orange {
+    order: 3;
+    flex-basis: 100%;
+    background: orange;
+}

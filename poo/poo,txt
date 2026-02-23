@@ -1,0 +1,37 @@
+La programación orientada a objetos (POO) es un paradigma 
+(un enfoque o modelo conceptual que define cómo se debe diseñar
+para abordar la programación)
+o sea es otra forma de programar q seria con clases y objetos.
+un objeto es una instancia de una clase, 
+que la clase define su estructura (atributos) y comportamiento (métodos).
+y con la creacion de estas clases y objetos y las cosas 
+que vamos a ir aprendiendo como herencia ,Encapsulación etc. 
+nos va a permitir obtener..
+un código más modular=Cada clase representa un módulo 
+y se enfoca en una tarea o responsabilidad específica.
+y con la herencia nos va a permitir la Reutilización de código.
+Organización del código,el mantenimiento y 
+la actualización del código,facilita la creación de sistemas más grandes,
+Mejor comprensión del código,Colaboración entre desarrolladores
+(al tener un marco claro permite la división del trabajo en diferentes
+clases y objetos.)
+
+typescript: es un lenguaje de programacion libre y de codibo abierto, cuyo código fuente está disponible públicamente y se distribuye bajo una licencia qur permite su uso, modificación y redistribución sin restricciones.
+es 85% javascript, y se nos añade un superset de caracteristicas y funcionalidades como tipado fuerte(lo que permite detectar errores durante la fase del desarrollo), mejoras en poo.
+
+typescript requiere un proceso de compilación previo para convertir su sintaxis en código js válido y esta Desarrollado y mantenido por Microsoft.
+
+para instalar typescript debo tener instalado nodejs
+
+nodejs es un entorno de ejecución para js (podemos ejecutar js fuera de posee un gestor de paquetes, npm)
+
+instalar Nodejs:
+https://nodejs.org/en/download (elijo lts) luego en el cmd me dice la version -- node -v y para ejecutarlo.. node
+
+instalar typescript:
+en la consola cmd-
+npm install -g typescript ( npm es el comando para manejar node, -g de forma global) para saber que version tengo= tsc -v
+
+como funciona: debo crear un archivo .ts y escribir codigo ahi luego compilar para compilar: desde la consola ir a la carpeta js del proyecto y poner este comando tsc 02-hola-mundo.ts y se va generar un hola mundo en js, en el html debo agregarlo, por cada cambio hay q compilar.
+
+Para no tener que compilar a cada rato poner esto en la direccion de tu proyecto. <!--(posicionado en la carpeta js) pero funciona solo en la consola cygwin64 terminal tsc -w*.ts ( inspecciona todos los ficheros ts)-->

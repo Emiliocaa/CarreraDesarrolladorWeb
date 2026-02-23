@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mejoras HTML5 modernas y buenas prácticas 2026">
+  <meta name="theme-color" content="#1976d2">
+  <!-- Open Graph para redes sociales -->
+  <meta property="og:title" content="Mejoras HTML5 Modernas">
+  <meta property="og:description" content="Características HTML5 avanzadas">
+  <meta property="og:type" content="website">
+  <!-- DNS Prefetch para optimización -->
+  <link rel="dns-prefetch" href="//cdn.example.com">
+  <title>020 - Mejoras HTML5 Modernas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0; 
+      padding: 20px; 
+      background: #f5f5f5;
+      line-height: 1.6;
+    }
+    .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h1 { color: #1976d2; border-bottom: 3px solid #1976d2; padding-bottom: 10px; }
+    h2 { color: #424242; margin-top: 30px; }
+    .seccion { margin: 25px 0; padding: 20px; background: #e3f2fd; border-left: 4px solid #1976d2; border-radius: 4px; }
+    .seccion h3 { margin-top: 0; color: #1976d2; }
+    code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+    pre { background: #263238; color: #aed581; padding: 15px; border-radius: 6px; overflow-x: auto; }
+    .ejemplo { margin: 15px 0; padding: 15px; background: #fff9c4; border: 1px solid #f9a825; border-radius: 4px; }
+    .ventaja { color: #2e7d32; font-weight: bold; }
+    .warning { color: #d32f2f; font-weight: bold; }
+    canvas { border: 1px solid #ddd; margin: 10px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 20px 0; }
+    .card { background: #f5f5f5; padding: 15px; border-radius: 6px; border: 1px solid #e0e0e0; }
+    .btn { background: #1976d2; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin: 5px 0; }
+    .btn:hover { background: #1565c0; }
+    input[type="text"], input[type="email"] { padding: 8px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; width: 100%; max-width: 400px; }
+    .responsive-img { max-width: 100%; height: auto; }
+    [data-tooltip] { position: relative; border-bottom: 2px dotted #1976d2; cursor: help; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 020 - Mejoras HTML5 Modernas y Buenas Prácticas (2026)</h1>
+    
+    <div class="seccion">
+      <h3>⚠️ ANÁLISIS PROFESIONAL</h3>
+      <p><strong>Observación:</strong> La carpeta HTML actual cubre bien conceptos básicos (estructura, multimedia, interactividad). Sin embargo, faltan características HTML5 modernas críticas para desarrollo profesional en 2026.</p>
+      <p><strong>Recomendación:</strong> Este archivo introduce puntos que refuerzan HTML desde una perspectiva moderna y profesional.</p>
+    </div>
+
+    <!-- SECCIÓN 1: ACCESIBILIDAD (ARIA) -->
+    <h2>1️⃣ Accesibilidad Web (ARIA - Accessible Rich Internet Applications)</h2>
+    <div class="seccion">
+      <h3>¿Por qué es crítico?</h3>
+      <p>Desde 2024, la accesibilidad es <span class="ventaja">requisito legal</span> en muchos países. ARIA permite que personas con discapacidades accedan a contenido.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Botón accesible con ARIA</strong>
+        <pre>&lt;button type="button" 
+        aria-label="Enviar formulario"
+        aria-describedby="desc-envio"
+        role="button"&gt;
+  Enviar
+&lt;/button&gt;
+&lt;small id="desc-envio"&gt;Se enviará el formulario de contacto&lt;/small&gt;</pre>
+      </div>
+
+      <div class="ejemplo">
+        <strong>Ejemplo: Navegación accesible</strong>
+        <pre>&lt;nav aria-label="Menú principal"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#inicio"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#servicios"&gt;Servicios&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Mejor posicionamiento SEO + cumplimiento legal + experiencia inclusiva</p>
+    </div>
+
+    <!-- SECCIÓN 2: WEB STORAGE -->
+    <h2>2️⃣ Web Storage API (localStorage y sessionStorage)</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Permite almacenar datos en el navegador sin enviar al servidor. Esencial para PWA y aplicaciones offline.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Guardar preferencias del usuario</strong>
+        <pre>&lt;!-- HTML --&gt;
+&lt;input type="text" id="nombreUsuario" placeholder="Tu nombre"&gt;
+&lt;button onclick="guardarNombre()"&gt;Guardar&lt;/button&gt;
+&lt;p id="bienvenida"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  // Guardar
+  function guardarNombre() {
+    const nombre = document.getElementById('nombreUsuario').value;
+    localStorage.setItem('nombre', nombre);
+    mostrarBienvenida();
+  }
+
+  // Recuperar al cargar la página
+  function mostrarBienvenida() {
+    const nombre = localStorage.getItem('nombre');
+    if (nombre) {
+      document.getElementById('bienvenida').textContent = `¡Bienvenido, ${nombre}!`;
+    }
+  }
+
+  // Limpiar
+  function limpiarDatos() {
+    localStorage.removeItem('nombre');
+  }
+
+  // Ejecutar al cargar
+  document.addEventListener('DOMContentLoaded', mostrarBienvenida);
+&lt;/script&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Almacenamiento persistente, mejor UX, funcionalidad offline</p>
+    </div>
+
+    <!-- SECCIÓN 3: CANVAS API -->
+    <h2>3️⃣ Canvas API - Gráficos y Animaciones</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Canvas permite dibujar gráficos, crear juegos y animaciones directamente en HTML5 sin plug-ins.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Dibuja un gráfico simple</strong>
+        <pre>&lt;canvas id="miCanvas" width="300" height="200"&gt;&lt;/canvas&gt;
+
+&lt;script&gt;
+  const canvas = document.getElementById('miCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  // Dibujar rectángulo
+  ctx.fillStyle = '#1976d2';
+  ctx.fillRect(10, 10, 100, 50);
+  
+  // Dibujar círculo
+  ctx.beginPath();
+  ctx.arc(180, 100, 40, 0, Math.PI * 2);
+  ctx.fillStyle = '#ff9800';
+  ctx.fill();
+  
+  // Dibujar texto
+  ctx.fillStyle = '#333';
+  ctx.font = '16px Arial';
+  ctx.fillText('Canvas API', 50, 180);
+&lt;/script&gt;</pre>
+      </div>
+
+      <canvas id="canvasDemo" width="300" height="200" style="border: 1px solid #ccc;"></canvas>
+      <script>
+        const cvs = document.getElementById('canvasDemo');
+        const ctx = cvs.getContext('2d');
+        ctx.fillStyle = '#1976d2';
+        ctx.fillRect(20, 20, 80, 60);
+        ctx.beginPath();
+        ctx.arc(200, 100, 40, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff9800';
+        ctx.fill();
+      </script>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Gráficos sin librerías externas, mejor rendimiento que SVG en algunos casos</p>
+    </div>
+
+    <!-- SECCIÓN 4: PICTURE ELEMENT -->
+    <h2>4️⃣ Picture Element - Imágenes Responsivas</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Sirve imágenes diferentes según el tamaño de pantalla y capacidad del navegador. Optimiza carga y performance.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Picture Element</strong>
+        <pre>&lt;picture&gt;
+  &lt;source media="(max-width: 768px)" srcset="imagen-movil.jpg"&gt;
+  &lt;source media="(min-width: 769px)" srcset="imagen-desktop.jpg"&gt;
+  &lt;img src="imagen-default.jpg" alt="Descripción" class="responsive-img"&gt;
+&lt;/picture&gt;
+
+&lt;!-- Con soporte para formatos modernos --&gt;
+&lt;picture&gt;
+  &lt;source type="image/webp" srcset="imagen.webp"&gt;
+  &lt;source type="image/jpeg" srcset="imagen.jpg"&gt;
+  &lt;img src="imagen.jpg" alt="Foto"&gt;
+&lt;/picture&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Mejor performance, menos datos transferidos, soporte para formatos modernos</p>
+    </div>
+
+    <!-- SECCIÓN 5: LAZY LOADING -->
+    <h2>5️⃣ Lazy Loading - Carga Perezosa de Imágenes</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Carga imágenes solo cuando el usuario las ve. Mejora significativamente el rendimiento inicial.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Lazy Loading nativo</strong>
+        <pre>&lt;img src="imagen1.jpg" alt="Primera imagen"&gt;
+&lt;img src="imagen2.jpg" alt="Segunda imagen" loading="lazy"&gt;
+&lt;img src="imagen3.jpg" alt="Tercera imagen" loading="lazy"&gt;
+
+&lt;!-- Con atributo srcset para responsividad --&gt;
+&lt;img src="imagen-small.jpg" 
+     srcset="imagen-small.jpg 480w, 
+             imagen-medium.jpg 768w, 
+             imagen-large.jpg 1200w"
+     sizes="(max-width: 480px) 100vw, 
+            (max-width: 768px) 50vw, 
+            33vw"
+     loading="lazy"
+     alt="Imagen responsiva"&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Carga más rápida, menor uso de datos, mejor Core Web Vitals</p>
+    </div>
+
+    <!-- SECCIÓN 6: DATA ATTRIBUTES -->
+    <h2>6️⃣ Data Attributes - Atributos de Datos Personalizados</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Permiten almacenar información personalizada en elementos HTML. Ideal para pasar datos a JavaScript sin usar variables globales.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Data Attributes</strong>
+        <pre>&lt;div data-user-id="12345" 
+     data-role="admin" 
+     data-theme="dark"&gt;
+  Usuario
+&lt;/div&gt;
+
+&lt;button data-action="guardar" data-target="formulario"&gt;
+  Guardar
+&lt;/button&gt;
+
+&lt;script&gt;
+  const element = document.querySelector('div');
+  console.log(element.dataset.userId); // "12345"
+  console.log(element.dataset.role);   // "admin"
+  
+  const btn = document.querySelector('button');
+  const action = btn.dataset.action;  // "guardar"
+  const target = btn.dataset.target;  // "formulario"
+&lt;/script&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Código más limpio, mejor separación HTML/JS, fácil validación</p>
+    </div>
+
+    <!-- SECCIÓN 7: WEB COMPONENTS -->
+    <h2>7️⃣ Web Components - Componentes Reutilizables</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Permite crear elementos HTML personalizados reutilizables. Base para arquitectura moderna (como en React/Vue pero nativo).</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Custom Element</strong>
+        <pre>&lt;!-- Uso del componente --&gt;
+&lt;tarjeta-usuario 
+  nombre="Juan" 
+  email="juan@example.com"&gt;
+&lt;/tarjeta-usuario&gt;
+
+&lt;script&gt;
+  class TarjetaUsuario extends HTMLElement {
+    connectedCallback() {
+      const nombre = this.getAttribute('nombre');
+      const email = this.getAttribute('email');
+      
+      this.innerHTML = `
+        &lt;div class="card"&gt;
+          &lt;h3&gt;${nombre}&lt;/h3&gt;
+          &lt;p&gt;${email}&lt;/p&gt;
+        &lt;/div&gt;
+      `;
+    }
+  }
+  
+  customElements.define('tarjeta-usuario', TarjetaUsuario);
+&lt;/script&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Reutilización, encapsulación, estructura limpia, estándar W3C</p>
+    </div>
+
+    <!-- SECCIÓN 8: NOTIFICACIONES WEB -->
+    <h2>8️⃣ Notifications API - Notificaciones del Sistema</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Permite mostrar notificaciones del sistema operativo. Esencial para PWA y aplicaciones en tiempo real.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Notificaciones Web</strong>
+        <pre>&lt;button onclick="mostrarNotificacion()"&gt;
+  Mostrar Notificación
+&lt;/button&gt;
+
+&lt;script&gt;
+  function mostrarNotificacion() {
+    // Verificar soporte
+    if ('Notification' in window) {
+      // Pedir permiso
+      if (Notification.permission === 'granted') {
+        new Notification('¡Hola!', {
+          body: 'Este es un mensaje desde la web',
+          icon: 'logo.png',
+          tag: 'notif-unica'
+        });
+      } else if (Notification.permission !== 'denied') {
+        Notification.requestPermission().then(permission => {
+          if (permission === 'granted') {
+            new Notification('Notificaciones activadas');
+          }
+        });
+      }
+    }
+  }
+&lt;/script&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Engagement mejorado, funcionalidad PWA, comunicación en tiempo real</p>
+    </div>
+
+    <!-- SECCIÓN 9: META TAGS MODERNOS -->
+    <h2>9️⃣ Meta Tags Modernos - SEO y Performance</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>Meta tags modernos mejoran SEO, rendimiento y compartición en redes sociales.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Meta Tags completos 2026</strong>
+        <pre>&lt;head&gt;
+  &lt;!-- Básicos --&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Descripción de la página"&gt;
+  
+  &lt;!-- Performance --&gt;
+  &lt;link rel="dns-prefetch" href="//cdn.example.com"&gt;
+  &lt;link rel="preconnect" href="//fonts.googleapis.com"&gt;
+  &lt;link rel="prefetch" href="/next-page.html"&gt;
+  
+  &lt;!-- Open Graph (Redes sociales) --&gt;
+  &lt;meta property="og:title" content="Título"&gt;
+  &lt;meta property="og:description" content="Descripción"&gt;
+  &lt;meta property="og:image" content="imagen.jpg"&gt;
+  &lt;meta property="og:url" content="https://ejemplo.com"&gt;
+  &lt;meta property="og:type" content="website"&gt;
+  
+  &lt;!-- Twitter Card --&gt;
+  &lt;meta name="twitter:card" content="summary_large_image"&gt;
+  &lt;meta name="twitter:title" content="Título"&gt;
+  
+  &lt;!-- PWA --&gt;
+  &lt;meta name="theme-color" content="#1976d2"&gt;
+  &lt;link rel="manifest" href="manifest.json"&gt;
+  
+  &lt;!-- Favicon moderno --&gt;
+  &lt;link rel="icon" type="image/svg+xml" href="favicon.svg"&gt;
+  &lt;link rel="apple-touch-icon" href="apple-icon.png"&gt;
+&lt;/head&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Mejor SEO, compartición social mejorada, PWA ready, carga optimizada</p>
+    </div>
+
+    <!-- SECCIÓN 10: VALIDACIÓN NATIVA -->
+    <h2>🔟 Validación de Formularios Nativa (HTML5)</h2>
+    <div class="seccion">
+      <h3>¿Por qué es importante?</h3>
+      <p>HTML5 incluye validación nativa. Reduce dependencia de JavaScript y mejora experiencia del usuario.</p>
+      
+      <div class="ejemplo">
+        <strong>Ejemplo: Formulario con validación HTML5</strong>
+        <pre>&lt;form onsubmit="return validarFormulario(event)"&gt;
+  &lt;!-- Email requerido --&gt;
+  &lt;input type="email" 
+         name="correo" 
+         required 
+         aria-label="Correo electrónico"
+         placeholder="tu@email.com"&gt;
+  
+  &lt;!-- Teléfono con patrón --&gt;
+  &lt;input type="tel" 
+         name="telefono" 
+         pattern="[0-9]{9,}"
+         placeholder="Número de teléfono"&gt;
+  
+  &lt;!-- URL --&gt;
+  &lt;input type="url" 
+         name="sitio" 
+         placeholder="https://ejemplo.com"&gt;
+  
+  &lt;!-- Número con rango --&gt;
+  &lt;input type="number" 
+         name="edad" 
+         min="18" 
+         max="120"
+         required&gt;
+  
+  &lt;!-- Fecha --&gt;
+  &lt;input type="date" 
+         name="fecha" 
+         required&gt;
+  
+  &lt;!-- Select requerido --&gt;
+  &lt;select name="pais" required&gt;
+    &lt;option value=""&gt;Selecciona país&lt;/option&gt;
+    &lt;option value="es"&gt;España&lt;/option&gt;
+    &lt;option value="mx"&gt;México&lt;/option&gt;
+  &lt;/select&gt;
+  
+  &lt;!-- Checkbox requerido --&gt;
+  &lt;input type="checkbox" 
+         name="terminos" 
+         required
+         aria-describedby="desc-terminos"&gt;
+  Acepto términos y condiciones
+  &lt;small id="desc-terminos"&gt;Debes aceptar para continuar&lt;/small&gt;
+  
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  function validarFormulario(event) {
+    // HTML5 valida automáticamente antes de este evento
+    // Este código es opcional para validación personalizada
+    console.log('Formulario válido');
+    return true;
+  }
+&lt;/script&gt;</pre>
+      </div>
+
+      <p><span class="ventaja">✓ Ventaja:</span> Validación inmediata, sin JavaScript, mejor UX, accesible</p>
+    </div>
+
+    <!-- SECCIÓN 11: EJERCICIOS PRÁCTICOS -->
+    <h2>📋 Ejercicios Prácticos Recomendados</h2>
+    <div class="seccion">
+      <h3>Para reforzar estos temas:</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>1. Tienda Online Accesible</h4>
+          <p>Crea una página de producto con ARIA, datos, y formulario de compra con validación HTML5.</p>
+          <button class="btn" onclick="alert('Desarrolla este proyecto')">Ver detalles</button>
+        </div>
+        <div class="card">
+          <h4>2. Galería con Lazy Loading</h4>
+          <p>Implementa una galería de fotos con loading="lazy" y picture element para responsividad.</p>
+          <button class="btn" onclick="alert('Desarrolla este proyecto')">Ver detalles</button>
+        </div>
+        <div class="card">
+          <h4>3. Aplicación Todo con Storage</h4>
+          <p>Crea un gestor de tareas que guarde datos en localStorage y notifique al usuario.</p>
+          <button class="btn" onclick="alert('Desarrolla este proyecto')">Ver detalles</button>
+        </div>
+        <div class="card">
+          <h4>4. Componente Reutilizable</h4>
+          <p>Desarrolla un Web Component personalizado que se use en múltiples páginas.</p>
+          <button class="btn" onclick="alert('Desarrolla este proyecto')">Ver detalles</button>
+        </div>
+        <div class="card">
+          <h4>5. Dashboard con Canvas</h4>
+          <p>Crea un dashboard que dibuje gráficos en Canvas basados en datos.</p>
+          <button class="btn" onclick="alert('Desarrolla este proyecto')">Ver detalles</button>
+        </div>
+        <div class="card">
+          <h4>6. PWA Completa</h4>
+          <p>Integra manifest.json, notificaciones, storage y meta tags para PWA.</p>
+          <button class="btn" onclick="alert('Desarrolla este proyecto')">Ver detalles</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUMEN -->
+    <h2>📊 Resumen de Mejoras Recomendadas</h2>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+      <thead>
+        <tr style="background: #1976d2; color: white;">
+          <th style="padding: 12px; text-align: left;">Característica</th>
+          <th style="padding: 12px; text-align: left;">Criticidad</th>
+          <th style="padding: 12px; text-align: left;">Caso de Uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 12px;"><strong>ARIA</strong></td>
+          <td style="padding: 12px; color: #d32f2f;"><strong>CRÍTICO</strong></td>
+          <td style="padding: 12px;">Cumplimiento legal + SEO</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd; background: #f9f9f9;">
+          <td style="padding: 12px;"><strong>Web Storage</strong></td>
+          <td style="padding: 12px; color: #f57c00;"><strong>ALTO</strong></td>
+          <td style="padding: 12px;">PWA, preferencias usuario</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 12px;"><strong>Lazy Loading</strong></td>
+          <td style="padding: 12px; color: #f57c00;"><strong>ALTO</strong></td>
+          <td style="padding: 12px;">Performance, Core Web Vitals</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd; background: #f9f9f9;">
+          <td style="padding: 12px;"><strong>Picture Element</strong></td>
+          <td style="padding: 12px; color: #f57c00;"><strong>ALTO</strong></td>
+          <td style="padding: 12px;">Imágenes responsivas</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 12px;"><strong>Meta Tags</strong></td>
+          <td style="padding: 12px; color: #f57c00;"><strong>ALTO</strong></td>
+          <td style="padding: 12px;">SEO, redes sociales</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd; background: #f9f9f9;">
+          <td style="padding: 12px;"><strong>Validación HTML5</strong></td>
+          <td style="padding: 12px; color: #388e3c;"><strong>MEDIO</strong></td>
+          <td style="padding: 12px;">UX mejorada, menos JS</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 12px;"><strong>Canvas API</strong></td>
+          <td style="padding: 12px; color: #388e3c;"><strong>MEDIO</strong></td>
+          <td style="padding: 12px;">Gráficos, juegos</td>
+        </tr>
+        <tr style="background: #f9f9f9;">
+          <td style="padding: 12px;"><strong>Web Components</strong></td>
+          <td style="padding: 12px; color: #1976d2;"><strong>FUTURO</strong></td>
+          <td style="padding: 12px;">Arquit. escalable</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 40px; padding: 20px; background: #c8e6c9; border-left: 4px solid #2e7d32; border-radius: 4px;">
+      <h3 style="color: #2e7d32; margin-top: 0;">✅ Conclusión Profesional</h3>
+      <p>El curso actual es excelente como base. Incorporar estas mejoras HTML5 modernas elevaría el nivel a <strong>estándar profesional 2026</strong>. Prioridad: ARIA (accesibilidad), Web Storage (PWA), y Lazy Loading (performance).</p>
+    </div>
+  </div>
+</body>
+</html>
+      

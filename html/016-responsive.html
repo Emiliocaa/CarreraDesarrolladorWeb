@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    La meta viewport es fundamental para el responsive:
+    Hace que el ancho de la página se adapte al dispositivo.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejemplo Responsive con Bootstrap 5</title>
+  <!--
+    Cargamos Bootstrap 5 desde CDN. Incluye utilidades y componentes responsive.
+  -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Estilos personalizados para separar secciones y resaltar títulos */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    h2 {
+      color: #1976d2;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Barra de navegación responsive:
+    - navbar-expand-lg: el menú se expande en pantallas grandes y se colapsa en móviles.
+    - navbar-dark bg-primary: colores de fondo y texto.
+    - container-fluid: ancho completo.
+    - ms-auto: alinea los enlaces a la derecha.
+  -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Mi Página Bootstrap</a>
+      <!-- Botón hamburguesa para menú en móviles -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!--
+    El contenedor principal usa la clase .container para centrar y dar márgenes.
+  -->
+  <main class="container">
+    <!-- Sección de bienvenida -->
+    <section id="inicio">
+      <h2>Inicio</h2>
+      <p>Bienvenido a este ejemplo de página responsive usando Bootstrap 5. Redimensiona la ventana para ver cómo se adapta el diseño.</p>
+    </section>
+    <!--
+      Sección de servicios:
+      - row: fila de Bootstrap.
+      - col-12: ocupa todo el ancho en móviles.
+      - col-md-4: ocupa 1/3 en pantallas medianas o mayores.
+      - mb-3: margen inferior.
+      - text-center: centra el texto.
+    -->
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <div class="row text-center">
+        <div class="col-12 col-md-4 mb-3"><div class="p-3 bg-light rounded">Servicio 1</div></div>
+        <div class="col-12 col-md-4 mb-3"><div class="p-3 bg-light rounded">Servicio 2</div></div>
+        <div class="col-12 col-md-4 mb-3"><div class="p-3 bg-light rounded">Servicio 3</div></div>
+      </div>
+    </section>
+    <!--
+      Sección galería:
+      - row g-2: fila con separación entre columnas.
+      - col-6: 2 columnas en móviles.
+      - col-md-3: 4 columnas en pantallas medianas o mayores.
+      - bg-secondary, text-white, p-4, rounded: utilidades Bootstrap para color, padding y bordes redondeados.
+    -->
+    <section id="galeria">
+      <h2>Galería</h2>
+      <div class="row g-2">
+        <div class="col-6 col-md-3"><div class="bg-secondary text-white text-center p-4 rounded">Foto 1</div></div>
+        <div class="col-6 col-md-3"><div class="bg-secondary text-white text-center p-4 rounded">Foto 2</div></div>
+        <div class="col-6 col-md-3"><div class="bg-secondary text-white text-center p-4 rounded">Foto 3</div></div>
+        <div class="col-6 col-md-3"><div class="bg-secondary text-white text-center p-4 rounded">Foto 4</div></div>
+      </div>
+    </section>
+    <!--
+      Sección equipo:
+      - col-12: ocupa todo el ancho en móviles.
+      - col-sm-6: 2 columnas en pantallas pequeñas.
+      - col-lg-3: 4 columnas en pantallas grandes.
+      - bg-info, text-white, rounded: utilidades Bootstrap.
+    -->
+    <section id="equipo">
+      <h2>Equipo</h2>
+      <div class="row">
+        <div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="p-3 bg-info text-white rounded">Miembro 1</div></div>
+        <div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="p-3 bg-info text-white rounded">Miembro 2</div></div>
+        <div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="p-3 bg-info text-white rounded">Miembro 3</div></div>
+        <div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="p-3 bg-info text-white rounded">Miembro 4</div></div>
+      </div>
+    </section>
+    <!--
+      Sección contacto:
+      - row g-3: fila con separación entre campos.
+      - col-md-6: dos columnas en pantallas medianas o mayores.
+      - form-control: estilos de Bootstrap para inputs y textarea.
+      - btn btn-primary: botón con estilo Bootstrap.
+    -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <form class="row g-3">
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder="Nombre">
+        </div>
+        <div class="col-md-6">
+          <input type="email" class="form-control" placeholder="Correo electrónico">
+        </div>
+        <div class="col-12">
+          <textarea class="form-control" rows="3" placeholder="Mensaje"></textarea>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!--
+    Footer simple, centrado y con fondo claro.
+  -->
+  <footer class="text-center py-4 mt-4 bg-light">
+    <small>Ejemplo responsive con Bootstrap 5 &copy; 2026</small>
+  </footer>
+
+  <!--
+    Bootstrap requiere su JS para el menú responsive y otros componentes interactivos.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

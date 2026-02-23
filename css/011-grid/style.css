@@ -1,0 +1,65 @@
+body {
+    font-family: sans-serif;
+    text-align: center;
+}
+
+#layout {
+    /*el porcentaje se hace responsive*/
+    width: 80%;
+    height: 400px;
+    margin: 0px auto;   
+    display: grid;
+    grid-gap: 10px;/*le da un espacio entre elementos grid*/
+    border: 3px solid orangered;
+    padding: 10px;
+    /*defino dos columnas o sea en este caso va a ver 2 cajas de un lado y dos cajas de otro lado*/
+    grid-template-columns: calc(25%-10px) calc(25%-10px) calc(25%-10px) calc(25%-10px);
+    /*otra forma de definir las columnas donde 4 es el numero de columnas*/
+    grid-template-columns: repeat(4, 25%);
+    /*podemos definir q porcentajes tiene cada una*/
+    grid-template-columns: repeat(2, 25% 15% 6%);
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    /*filas se puede igual q con columnas jugar con los porcentajes, etc...*/
+    grid-template-columns: 1fr 1fr 1fr;/*tres filas de una fraccion cada una*/
+    grid-template-columns: 1fr 1fr 3fr;
+}
+
+#layout .caja {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    padding: 20px;
+    border: 4px solid #222;
+    background: gray;
+}
+
+#layout .red {
+    /*columnas expandir desde la linea 1 hasta 3 se estiraria a lo ancho
+    para fijarse las lineas en firefox inspeccionar y en layour overlay grid display*/
+    grid-column-start: 1;
+    grid-column-end: 4;
+    background: red;
+}
+#layout .green {
+    grid-row-start: 2;
+    grid-row-end: 4;
+    background: green;
+}
+#layout .blue {
+    background: blue;
+}
+#layout .pink {
+    background: pink;
+}
+#layout .orangered {
+    background: orangered;
+}
+#layout .orange {
+    grid-column-start: 1;
+    grid-column-end: 4;
+    background: orange;
+    /*otra manera de expandir */
+    grid-column: 2/3;
+    
+}

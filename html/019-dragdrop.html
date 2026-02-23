@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo Drag and Drop HTML5</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1 { color: #1976d2; }
+    .explicacion { background: #e3f2fd; padding: 10px; border-radius: 6px; margin-bottom: 20px; }
+    .zona-drop {
+      width: 300px;
+      height: 150px;
+      border: 2px dashed #1976d2;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      background: #f5f5f5;
+      transition: background 0.3s;
+      flex-direction: column;
+      position: relative;
+    }
+    .zona-drop.over {
+      background: #bbdefb;
+    }
+    #elemento-drag {
+      width: 80px;
+      height: 80px;
+      background: #ff9800;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: grab;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo Drag and Drop</h1>
+  <div class="explicacion">
+    Arrastra el círculo naranja y suéltalo en la zona punteada.<br>
+    <ol>
+      <li><strong>draggable="true"</strong>: Permite que el elemento se pueda arrastrar.</li>
+      <li><strong>ondragstart</strong>: Inicia el arrastre y transfiere datos.</li>
+      <li><strong>ondragover</strong>: Permite que un elemento sea zona de soltado (por defecto está prohibido).</li>
+      <li><strong>ondrop</strong>: Se ejecuta cuando sueltas el elemento arrastrado.</li>
+      <li><strong>ondragenter/ondragleave</strong>: Opcional, para resaltar la zona de soltado.</li>
+    </ol>
+  </div>
+
+  <!-- Contenedor de zonas de drop -->
+  <div style="display: flex; gap: 40px;">
+    <!-- Zona 1: aquí inicia el círculo -->
+    <div id="zona-drop-1"
+      class="zona-drop"
+      ondragover="allowDrop(event)"
+      ondrop="drop(event)"
+      ondragenter="highlight(event)"
+      ondragleave="unhighlight(event)">
+      <!-- Elemento que se puede arrastrar inicia aquí -->
+      <div id="elemento-drag" draggable="true"
+        ondragstart="dragStart(event)">
+        Arrástrame
+      </div>
+      <div style="font-size:13px;color:#1976d2;margin-top:10px;">Zona 1</div>
+    </div>
+    <!-- Zona 2: destino alternativo -->
+    <div id="zona-drop-2"
+      class="zona-drop"
+      ondragover="allowDrop(event)"
+      ondrop="drop(event)"
+      ondragenter="highlight(event)"
+      ondragleave="unhighlight(event)">
+      Suelta aquí<br>
+      <div style="font-size:13px;color:#1976d2;margin-top:10px;">Zona 2</div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Cuando empieza el arrastre, guardamos el id del elemento
+    function dragStart(ev) {
+      ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    // 2. Permitir que la zona acepte el drop
+    function allowDrop(ev) {
+      ev.preventDefault();
+    }
+
+    // 3. Al soltar, obtenemos el id y movemos el elemento
+    function drop(ev) {
+      ev.preventDefault();
+      const data = ev.dataTransfer.getData("text");
+      const elemento = document.getElementById(data);
+      ev.target.appendChild(elemento);
+      unhighlight(ev);
+    }
+
+    // 4. Resaltar la zona al arrastrar encima
+    function highlight(ev) {
+      ev.preventDefault();
+      ev.target.classList.add('over');
+    }
+
+    // 5. Quitar el resaltado al salir
+    function unhighlight(ev) {
+      ev.target.classList.remove('over');
+    }
+  </script>
+  <p><strong>Paso a paso:</strong></p>
+  <ul>
+    <li>Ahora hay dos zonas de soltado (<code>zona-drop-1</code> y <code>zona-drop-2</code>), puedes mover el círculo entre ellas.</li>
+    <li>Ambas zonas usan los mismos eventos para permitir el arrastre y el resaltado.</li>
+    <li>El círculo puede moverse de un área a otra tantas veces como quieras.</li>
+    <li>El código JavaScript no necesita cambios, ya que funciona para cualquier zona que use los mismos eventos.</li>
+  </ul>
+</body>
+</html>

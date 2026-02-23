@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Final structure of an HTML document">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--proporciona al navegador instrucciones sobre como controlar las dimensiones de la página. Añadir el código width=device-width, initial-scale=1.0 asegurará que la página se cambie de tamaño para que coincida con el ancho de la pantalla del dispositivo.-->
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="styles.css"><!--Enlaza el archivo CSS externo llamado styles.css para aplicar estilos a la página HTML.-->
+    <link rel="shortcut icon" type="image/x-icon" href="logo/robot.png"><!--añadimos un logo al title del -->
+</head>
+<body>
+    <header>
+        <div>
+            <img src="img/Ferrari1.jpg" width="100" alt="Vehiculo Ferrari">
+        </div>
+        <nav><!--le digo al navegador que hay un menu-->
+            <ul><!--lista desordenada-->
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Categoria</a></li>
+                <li><a href="#">Categoria 2</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <section class ="wrapper"><!--wrapper es un contenedor y le decimos cuantas section mas queremos-->
+        <section class="main">
+            <article>
+                <h2>TItulo de nuestra Página</h2>
+                <p>Este es el contenido principal de la página.</p>
+            </article>
+            <article>
+                <h2>Segundo Artículo</h2>
+                <p>Este es otro artículo dentro de la sección principal.</p>
+            </article>
+        </section>
+        <aside class="sidebar">
+            <h3>Barra Lateral</h3>
+            <p>Este es un contenido adicional en la barra lateral.</p>
+            <p>texto local_grocery_store</p>
+        </aside>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Mi Sitio Web. Todos los derechos reservados.</p>
+
+    </footer>
+    
+</body>
+</html>

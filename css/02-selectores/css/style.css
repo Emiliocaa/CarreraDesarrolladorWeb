@@ -1,0 +1,125 @@
+/*
+#####SELECTORES AVANZADOS#####
+*/
+/*selectores universales:se aplica a todos los elementos*/
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/*selectores de atributo*/
+
+h1  {
+    background: red; /*se usa para dar color al fondo título principal*/
+    color: white;/*se usa para dar color al texto del título principal*/
+    padding: 10px; /*se usa para dar espacio interno al título principal*/
+
+}
+
+a{
+    font-size: 18px; /*se usa para dar tamaño al texto de los enlaces*/
+    text-decoration: none; /*se usa para quitar el subrayado de los enlaces*/
+    color: green; /*se usa para dar color al texto de los enlaces que empiezan con https*/
+}
+footer a{
+    color:red; /*se usa para dar color al texto de los enlaces dentro del pie de página*/
+}
+
+/*selectores de id, empieza por #*/
+
+#descripcion,
+#titulo{
+    border: 5px solid black; /*se usa para dar un borde azul al elemento con id descripcion*/
+    padding: 15px; /*se usa para dar espacio interno al elemento con id descripcion*/
+}
+#titulo{
+    background: blue; /*se usa para dar color al fondo del elemento con id titulo*/
+    border: 2px dashed white; /*se usa para dar un borde amarillo al elemento con id titulo*/
+}
+
+/*selectores de clase, empieza por . */
+
+.parrafo2{
+    font-weight: bold; /*se usa para poner en negrita el texto del elemento con clase parrafo2*/
+    font-style: italic; /*se usa para dar estilo itálico al texto del elemento con clase parrafo2*/
+
+}
+.parrafo1, .parrafo3{
+    background-color: green; /*se usa para dar color al fondo de los elementos con clase parrafo1 y parrafo3*/
+    padding: 10px; /*se usa para dar espacio interno a los elementos con clase parrafo1 y parrafo3*/
+}
+.parrafo3 {
+    background-color: orange; /*se usa para dar color al fondo del elemento con clase parrafo3*/
+    color: black; /*se usa para dar color al texto del elemento con clase parrafo3*/
+}
+/*selectores de atributo*/
+
+#usuario form{
+    border: 5px solid purple; /*se usa para dar un borde púrpura al formulario dentro del elemento con id usuario*/
+    margin-top: 15px; /*se usa para dar un margen superior al formulario dentro del elemento con id usuario*/
+    margin-bottom: 15px; /*se usa para dar un margen inferior al formulario dentro del elemento con id usuario*/
+    padding: 20px; /*se usa para dar espacio interno al formulario dentro del elemento con id usuario*/
+}
+#usuario form *{/*con el asterisco afecta a todos los elementos dentro del formulario*/
+    display: block; /*significa que cada elemento va a tener una linea para el solo*/
+    margin-bottom: 10px; /*se usa para dar un margen inferior a todos los elementos dentro del formulario*/
+}
+
+/*con esto ^ le digo ..los que al principo tengan www*/
+
+a[href^="www"] {
+    color: orange; /*se usa para dar color naranja al texto de los enlaces que empiezan con www*/
+}
+
+/*con esto $ le digo ..los que al final tengan .com*/
+
+a[href$=".com"] {
+    color: pink; /*se usa para dar color azul al texto de los enlaces que terminan con .com*/
+}
+
+/*con esto * le digo ..los que contengan .com*/
+
+a[href*="3wschool"] {
+    color: purple; /*se usa para dar color púrpura al texto de los enlaces que contienen .com*/
+}
+
+input[type="text"] {
+    border: 2px solid green; /*se usa para dar un borde verde a los campos de texto*/
+    padding: 15px; /*se usa para dar espacio interno a los campos de texto*/
+    margin-bottom: 15px; /*se usa para dar un margen inferior a los campos de texto*/
+    width: 400px; /*se usa para dar un ancho a los campos de texto*/
+}
+
+input[type="submit"] {
+    background-color: blue; /*se usa para dar color azul al botón de envío*/
+    color: white; /*se usa para dar color blanco al texto del botón de envío*/
+    padding: 10px 20px; /*se usa para dar espacio interno al botón de envío*/
+    border: 1px solid black; /*se usa para dar un borde azul al botón de envío*/
+    cursor: pointer; /*se usa para cambiar el cursor al pasar sobre el botón de envío*/
+    font-size: 15px; /*se usa para dar tamaño al texto del botón de envío*/
+    text-transform: uppercase; /*se usa para poner en mayúsculas el texto del botón de envío*/
+
+}
+
+/*selector hijo directo*/
+#menu>li>a {
+    color: brown; /*se usa para dar color marrón al texto de los enlaces que son hijos directos de los elementos li dentro del menú*/
+    font-size: 18px; /*se usa para poner en negrita el texto de los enlaces que son hijos directos de los elementos li dentro del menú*/
+    text-decoration: none; /*se usa para quitar el subrayado de los enlaces que son hijos directos de los elementos li dentro del menú*/
+}
+
+/*prioridades*/
+/*CSS le da prioridad al ultimo pero si por ejemplo se pone un id css le da prioridad al id premia a lo mas especifico*/
+/*pero si le pongo !important vale sobre todo*/
+#saludo h1{
+    background: brown; /*se usa para dar color marrón al fondo del título h1 dentro del elemento con id saludo*/
+}
+h1 {
+    background: yellow !important; /*se usa para dar color amarillo al fondo de todos los títulos h1, con !important tiene prioridad sobre otros selectores*/
+}/*sin el important no cambiaria el color a marillo y quedaria con el anterior*/
+
+/*AGRUPACION DE ATRIBUTOS*/
+
+/* h1, h2, p {
+     text-align: center;
+     color: red;}*/

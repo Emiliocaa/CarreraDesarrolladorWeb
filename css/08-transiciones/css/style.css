@@ -1,0 +1,103 @@
+#boton{
+    display: block;
+    width: 200px;
+    padding: 15px;
+    border: 1px solid red;
+    background: #eee;
+    margin: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: red;
+    /*transition: 15s;*/
+    transition: background-color, width,color, 5s;
+}
+
+/*para que funcione una transicion necesitamos una pseudoclase*/
+#boton:hover{
+    background: steelblue;
+    width: 400px;
+    color: aquamarine;
+}
+
+#caja{
+    background: orange;
+    width: 200px;
+    height: 200px;
+    /*clip-path: circle(50% at center);*/
+    clip-path: circle(50% at top left);
+    margin: 20px;
+    transition-property: clip-path;/*significa que*/
+    transition-duration: 2s;
+    transition-timing-function: ease;/*significa que la transicion se ejecutara con una aceleracion y desaceleracion suaves*/
+    transition-delay: 1s;
+}
+
+.container:hover #caja{
+    clip-path: circle(150% at top left);
+}
+#caja2 {
+    margin-top: 25px;
+    width: 250px;
+    height: 250px;
+    background: lightgray;
+    color: white;
+    border: 5px solid black;
+    font-size: 20px;
+    text-align: center;
+    /*ahora lo alineamos verticalmente*/
+    line-height: 200px;
+    /*ahora aplicamos la animación y le damos un nombre*/
+    animation-name: desplazamiento;
+    /*ahora le aplicamos el tiempo de la animacion*/
+    animation-duration: 10s;
+    /*si la quiero infinita o no*/
+    animation-iteration-count: infinite;
+    /*hay muchos pero en este caso que vaya a la misma velocidad*/
+    animation-timing-function: linear;
+
+}
+
+/*Manera incompleta , movimiento infinito hacia la derecha*/
+@keyframes desplazamiento{
+    from{margin-left: 0px;}
+    to{margin-left: 1200px;}
+}
+
+/*Manera completa de hacer desplazamientos de ida y vuelta*/
+@keyframes desplazamiento{
+    0% {margin-left: 0px;}
+    50%{margin-left: 1000px;}
+    100%{margin-left: 0%;}
+}
+/*desplazamiento ida y vuelta con rotacion*/
+@keyframes desplazamiento {
+    0% {margin-left: 0px;
+    transform: rotate(0deg);}
+    50%{margin-left: 1000px;
+    transform: rotate(370deg);}
+    100%{margin-left: 0px;
+    transform: rotate(0deg);}
+}
+/*desplazamiento con cambio a circulo*/
+@keyframes desplazamiento{
+    0%{margin-left: 0px;
+    transform: rotate(0deg);}
+    50%{margin-left: 1000px;
+    transform: rotate(370deg);
+    border-radius: 999px;}
+    100%{margin-top: 0px;
+    transform: rotate(0deg);}
+}
+/*con cambio de color de fonfo*/
+@keyframes desplazamiento{
+    0%{margin-left: 0px;
+    transform: rotate(0deg);}
+    50%{margin-left: 1000px;
+    transform: rotate(370deg);
+    border-radius: 999px;}
+    75%{background: red;}
+    77%{border: 10px dashed blue;}
+    100%{margin-top: 0px;
+    transform: rotate(0deg);}
+}

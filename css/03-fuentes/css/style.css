@@ -1,0 +1,34 @@
+@font-face{
+    font-family: LINESeedJP;/*es el nombre en fonts.google*/
+
+    src: url(../font/LINESeedJP/LINESeedJP-Regular.ttf);/*indicamos la ruta guardada del font*/
+}
+@font-face {
+    font-family: ZalandoSansExpanded;
+    src: url(../font/ZalandoSansExpanded/ZalandoSansExpanded-Regular.woff2) format("woff2"),
+         url(../font/ZalandoSansExpanded/ZalandoSansExpanded-Regular.woff) format("woff");
+}
+
+h1 {
+    font-family: 'Arial Black', sans-serif;
+    font-style: italic;
+    font-family: "Zalando Sans Expanded", sans-serif;
+    text-transform: uppercase;
+    font-size: 45px;
+}
+
+h3 {
+    font-family: 'LINESeedJP', sans-serif;
+    font-weight: lighter;
+    font-size: 20px;
+    color: darkblue;
+   /* color: transparent;opcion que se utiliza con background oscuro*/
+}
+
+p {
+    font-family: ZalandoSansExpanded, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(188, 50, 0, 0.3);
+    font-weight: bold;
+}

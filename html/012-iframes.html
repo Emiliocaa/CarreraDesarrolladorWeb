@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo didáctico de iframes en HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1, h2 { color: #1976d2; }
+    .explicacion { background: #e3f2fd; padding: 10px; border-radius: 6px; margin-bottom: 20px; }
+    .ejemplo { margin-bottom: 30px; }
+    iframe { border: 2px solid #1976d2; border-radius: 4px; }
+    code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Uso de &lt;iframe&gt; en HTML</h1>
+  <div class="explicacion">
+    <strong>¿Qué es un iframe?</strong><br>
+    Un <code>&lt;iframe&gt;</code> es un elemento HTML que permite incrustar otra página web dentro de la página actual. Es útil para mostrar mapas, videos, documentos o sitios externos.
+  </div>
+
+  <div class="ejemplo">
+    <h2>Ejemplo básico</h2>
+    <div class="explicacion">
+      Sintaxis mínima de un iframe:
+      <br>
+      <code>&lt;iframe src="https://www.example.com"&gt;&lt;/iframe&gt;</code>
+    </div>
+    <iframe src="https://www.example.com" width="350" height="100" title="Ejemplo básico"></iframe>
+  </div>
+
+  <div class="ejemplo">
+    <h2>Controlando tamaño: width y height</h2>
+    <div class="explicacion">
+      Puedes ajustar el tamaño del iframe usando los atributos <code>width</code> y <code>height</code>.
+    </div>
+    <iframe src="https://es.wikipedia.org" width="400" height="150" title="Wikipedia"></iframe>
+  </div>
+
+  <div class="ejemplo">
+    <h2>El atributo title</h2>
+    <div class="explicacion">
+      El atributo <code>title</code> mejora la accesibilidad, describiendo el contenido del iframe.
+    </div>
+    <iframe src="https://www.google.com/maps" width="350" height="120" title="Mapa de Google"></iframe>
+  </div>
+
+  <div class="ejemplo">
+    <h2>El atributo allowfullscreen</h2>
+    <div class="explicacion">
+      Permite que el contenido del iframe (por ejemplo, un video) se muestre a pantalla completa.
+    </div>
+    <iframe width="350" height="200" src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Video de YouTube" allowfullscreen></iframe>
+  </div>
+
+  <div class="ejemplo">
+    <h2>Incrustar un mapa de Google Maps</h2>
+    <div class="explicacion">
+      Puedes mostrar una ubicación específica de Google Maps usando un iframe. Para ello, busca una dirección en Google Maps, haz clic en "Compartir" &rarr; "Insertar un mapa" y copia el código del iframe.<br>
+      Ejemplo de código:
+      <br>
+      <code>&lt;iframe src="https://www.google.com/maps/embed?..." width="400" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"&gt;&lt;/iframe&gt;</code>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9630579153169!3d-37.81627977975171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d43f1f8c9b1%3A0x5045675218ce6e0!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1ses!2sar!4v1660000000000!5m2!1ses!2sar" width="400" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps - Melbourne"></iframe>
+  </div>
+
+  <div class="ejemplo">
+    <h2>El atributo loading</h2>
+    <div class="explicacion">
+      <code>loading="lazy"</code> hace que el iframe se cargue solo cuando está cerca de entrar en pantalla, mejorando el rendimiento.
+    </div>
+    <iframe src="https://www.openstreetmap.org" width="350" height="120" title="OpenStreetMap" loading="lazy"></iframe>
+  </div>
+
+  <div class="ejemplo">
+    <h2>Restringiendo acciones: sandbox</h2>
+    <div class="explicacion">
+      El atributo <code>sandbox</code> limita lo que el contenido del iframe puede hacer (por ejemplo, ejecutar scripts o enviar formularios).
+    </div>
+    <iframe src="https://www.example.com" width="350" height="100" title="Ejemplo con sandbox" sandbox></iframe>
+  </div>
+
+  <div class="explicacion">
+    <strong>Nota:</strong> Algunos sitios pueden impedir ser mostrados en un iframe por razones de seguridad (política X-Frame-Options).
+  </div>
+</body>
+</html>

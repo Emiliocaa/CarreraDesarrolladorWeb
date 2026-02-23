@@ -1,0 +1,53 @@
+<!--JQUERY es una libreria de javascript que nos hace la vida mas facil en cuando a tener 
+utilizar ajax, tambien ofrece plushing por ejemplo para hacer un slider, librerias como jquery ui que nos ofrece hacer efectos de forma mas facil. y es utilizado seguramente en proyectos monoliticos( proyectos que tiene un frontend y backend como por ejemplo hacer un proyecto con solo laravel o con symfony, o con un cms como 
+
+tambien para hacer algunas cosas de ffrontend vas a necesitar de jquery y javascript)
+
+DESCARGAR JQUERY https://code.jquery.com/-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--<script src="https://code.jquery.com/jquery-4.0.0.min.js"
+  integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+  crossorigin="anonymous"></script>-->
+  <script type="text/javascript" src="./jquery-4.0.0.min.js"></script>
+  <script type="text/javascript" src="./js/01-selectores.js"></script>
+
+</head>
+<body>
+    <!--<script>
+        $('body').css('background','red');
+    </script>-->
+    <style>
+
+        .zebra{
+            border:5px dashed black;
+        }
+    </style>
+
+    <h1>Aprendiendo JQuery con Emilio</h1>
+
+    <ul>
+        <li><a href="https://www.google.com" title="Google">Ir a Google</a></li>
+        <li><a href="htpps://www.facebook.com" title="Facebook">Ir a Facebook</a></li>
+    </ul>
+
+    <p id="rojo" class="sin_borde">Ejercicios de jQuery</p>
+    <p id="amarillo" class="zebra">Practicando con selectores</p>
+    <p id="verde" class="sin_borde">Quiero ser un parrafo verde</p>
+    <p class="zebra">Soy un parrafo blanco</p>
+
+    <div id="caja">
+        <p>Hola soy una caja</p>
+        <ul>
+            <li>Elemento 1</li>
+            <li id="elemento2">Elemento 2</li>
+        </ul>
+        <span class="resultado">Soy un span</span>
+    </div>
+    
+</body>
+</html>

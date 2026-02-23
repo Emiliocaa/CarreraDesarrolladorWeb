@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo sencillo de Media Query</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    .contenedor {
+      display: flex; /*significa que los elementos dentro de este contenedor se alinearán horizontalmente */
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .caja {
+      background: #90caf9;
+      color: #0d47a1;
+      padding: 30px;
+      text-align: center;
+      font-size: 24px;
+      border-radius: 8px;
+      flex: 1 1 0;/*significa que cada caja ocupará el espacio disponible de manera equitativa */
+      transition: background 0.3s, color 0.3s;/*significa que el cambio de color y fondo será suave */
+    }
+    /* Media Query: Si el ancho de la pantalla es 600px o menos, las cajas se apilan en columna y cambian de color */
+    @media (max-width: 600px) {
+      .contenedor {
+        flex-direction: column;
+      }
+      .caja {
+        background: #ffccbc;
+        color: #b71c1c;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo de Media Query</h1>
+  <div class="contenedor">
+    <div class="caja">Caja 1</div>
+    <div class="caja">Caja 2</div>
+    <div class="caja">Caja 3</div>
+  </div>
+  <p><strong>Explicación:</strong> Las tres cajas se muestran en fila (horizontal) en pantallas grandes. Cuando el ancho es menor o igual a 600px, se apilan en columna y cambian de color gracias a la media query <code>@media (max-width: 600px)</code>. Así puedes adaptar el diseño a distintos dispositivos.</p>
+</body>
+</html>

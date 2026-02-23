@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;/*opciones: collapse, separate */
+        text-align: center;/*opciones: left, right, center, justify */
+        
+
+        }
+        th, td {
+         background-color: #96D4D4;
+         padding: 10px;
+         border-radius: 10px;
+         border-style: dotted;/*opciones: solid, dotted, dashed, double, groove, ridge, inset, outset, outset, none, hidden */
+         border-color: red;
+         padding: 5px; /*indica el espacio entre el borde y el contenido */
+         /*padding-top= 10px;
+           padding-bottom= 10px;
+           padding-left= 10px;
+           padding-right= 10px; */
+        
+        }
+        tr:nth-child(even) {
+        background-color: rgba(150, 212, 212, 0.4);
+        }
+
+        th:nth-child(even),td:nth-child(even) {
+        background-color: rgba(150, 212, 212, 0.4);
+        }
+        tr {
+        border-bottom: 1px solid #ddd;/*para poner lineas horizontales*/
+        }
+        tr:hover {
+        background-color: red; /*para poner color al pasar el raton por encima*/
+        }
+ 
+</style>
+</head>
+<body>
+    <table style ="width:50%"><!--con width en la tabla medimos el ancho de la tabla sobre el total pantalla-->
+        <caption>Monthly savings</caption>
+        <tr>
+            <!-- <th colspan="2">Name</th>  con colspan lo que hacemos es fusionar dos columnas -->
+             <!-- <th rowspan="2">Name</th>  con rowspan lo que hacemos es fusionar dos fila -->
+            <th style="width: 70%">Nombre</th>
+            <th>Edad</th>
+            <th>Ciudad</th>
+        </tr>
+        <tr>
+            <td height="200px">Ana</td>
+            <td>28</td>
+            <td>Madrid</td>
+        </tr>
+        <tr>
+            <td>Carlos</td>
+            <td>34</td>
+            <td>Barcelona</td>
+        </tr>
+        <tr>
+            <td>Lucía</td>
+            <td>22</td>
+            <td>Valencia</td>
+        </tr>
+    </table>
+</body>
+</html>

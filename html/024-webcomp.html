@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>024 - Web Components Simplificado</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    h1 { 
+      color: #2c3e50; 
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .ejemplo {
+      background: white;
+      padding: 30px;
+      margin: 30px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-top: 4px solid #3498db;
+    }
+
+    .ejemplo h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 10px;
+    }
+
+    .demo {
+      background: #ecf0f1;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 6px;
+      border-left: 4px solid #3498db;
+    }
+
+    .demo h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 0.95em;
+    }
+
+    .info {
+      background: #d1ecf1;
+      border-left: 4px solid #0c5460;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 4px;
+      color: #0c5460;
+      font-size: 0.9em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    /* ESTILOS PARA COMPONENTES */
+    
+    /* Tarjeta */
+    mi-tarjeta {
+      display: block;
+    }
+
+    /* Botones */
+    mi-boton {
+      display: inline-block;
+      margin: 5px;
+    }
+
+    /* Badges */
+    mi-badge {
+      display: inline-block;
+      margin: 5px;
+    }
+
+    /* Contador */
+    mi-contador {
+      display: inline-block;
+    }
+
+    /* Modal */
+    mi-modal {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🧩 Web Components - Aprende a tu ritmo</h1>
+
+<!-- ========== EJEMPLO 1: TARJETA ========== -->
+<div class="ejemplo">
+  <h2>1️⃣ Mi Primer Componente: TARJETA</h2>
+
+  <div class="info">
+    <strong>¿Qué hace?</strong> Crea una tarjeta bonita con título, subtítulo y contenido.
+  </div>
+
+  <h3>📺 RESULTADO (Lo que ves):</h3>
+  <div class="demo">
+    <mi-tarjeta titulo="Juan Pérez" subtitulo="Desarrollador" color="blue">
+      Soy un programador apasionado
+    </mi-tarjeta>
+    
+    <mi-tarjeta titulo="María García" subtitulo="Diseñadora" color="pink">
+      Me encantan los diseños modernos
+    </mi-tarjeta>
+
+    <mi-tarjeta titulo="Carlos López" subtitulo="DevOps" color="green">
+      Especialista en infraestructura
+    </mi-tarjeta>
+  </div>
+
+  <h3>📝 CÓMO SE USA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+&lt;mi-tarjeta titulo="Juan" subtitulo="Dev" color="blue"&gt;
+  Contenido aquí
+&lt;/mi-tarjeta&gt;
+  </pre>
+
+  <h3>⚙️ CÓMO FUNCIONA (El código):</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+class MiTarjeta extends HTMLElement {
+  connectedCallback() {
+    // 1. Obtener atributos del HTML
+    const titulo = this.getAttribute('titulo');
+    const subtitulo = this.getAttribute('subtitulo');
+    const color = this.getAttribute('color') || 'blue';
+    
+    // 2. Crear el HTML visual
+    const colores = {
+      blue: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)',
+      pink: 'linear-gradient(135deg, #e91e63 0%, #c2185b 100%)',
+      green: 'linear-gradient(135deg, #27ae60 0%, #229954 100%)'
+    };
+
+    this.innerHTML = `
+      &lt;div style="padding: 20px; border-radius: 8px; 
+                   background: ${colores[color]}; 
+                   color: white;"&gt;
+        &lt;h3 style="margin: 0 0 5px 0;"&gt;${titulo}&lt;/h3&gt;
+        &lt;small&gt;${subtitulo}&lt;/small&gt;
+        &lt;p style="margin: 15px 0 0 0;"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    `;
+  }
+}
+
+// 3. Registrar el componente
+customElements.define('mi-tarjeta', MiTarjeta);
+  </pre>
+</div>
+
+<!-- ========== EJEMPLO 2: BOTÓN ========== -->
+<div class="ejemplo">
+  <h2>2️⃣ BOTONES Personalizados</h2>
+
+  <div class="info">
+    <strong>¿Qué hace?</strong> Crea botones con colores diferentes según el atributo "tipo".
+  </div>
+
+  <h3>📺 RESULTADO:</h3>
+  <div class="demo">
+    <mi-boton tipo="primary">Guardar</mi-boton>
+    <mi-boton tipo="success">Aceptar</mi-boton>
+    <mi-boton tipo="danger">Eliminar</mi-boton>
+    <mi-boton tipo="warning">Advertencia</mi-boton>
+  </div>
+
+  <h3>📝 CÓMO SE USA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+&lt;mi-boton tipo="primary"&gt;Guardar&lt;/mi-boton&gt;
+&lt;mi-boton tipo="success"&gt;Aceptar&lt;/mi-boton&gt;
+&lt;mi-boton tipo="danger"&gt;Eliminar&lt;/mi-boton&gt;
+  </pre>
+
+  <h3>⚙️ CÓMO FUNCIONA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+class MiBoton extends HTMLElement {
+  connectedCallback() {
+    // 1. Obtener el tipo de botón
+    const tipo = this.getAttribute('tipo') || 'primary';
+    
+    // 2. Definir colores según el tipo
+    const colores = {
+      primary: '#3498db',
+      success: '#27ae60',
+      danger: '#e74c3c',
+      warning: '#f39c12'
+    };
+    
+    // 3. Crear botón
+    const btn = document.createElement('button');
+    btn.style.cssText = `
+      padding: 12px 24px;
+      background: ${colores[tipo]};
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    `;
+    
+    btn.textContent = this.textContent;
+    btn.onclick = () => alert('¡Clic en: ' + this.textContent);
+    
+    this.innerHTML = '';
+    this.appendChild(btn);
+  }
+}
+
+// 4. Registrar
+customElements.define('mi-boton', MiBoton);
+  </pre>
+</div>
+
+<!-- ========== EJEMPLO 3: BADGE ========== -->
+<div class="ejemplo">
+  <h2>3️⃣ BADGES (Distintivos)</h2>
+
+  <div class="info">
+    <strong>¿Qué hace?</strong> Crea pequeños distintivos con colores según el estado.
+  </div>
+
+  <h3>📺 RESULTADO:</h3>
+  <div class="demo" style="padding: 15px;">
+    <mi-badge tipo="success">✓ Activo</mi-badge>
+    <mi-badge tipo="info">ℹ Nuevo</mi-badge>
+    <mi-badge tipo="warning">⚠ En revisión</mi-badge>
+    <mi-badge tipo="danger">✕ Urgente</mi-badge>
+  </div>
+
+  <h3>📝 CÓMO SE USA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+&lt;mi-badge tipo="success"&gt;✓ Activo&lt;/mi-badge&gt;
+&lt;mi-badge tipo="danger"&gt;✕ Urgente&lt;/mi-badge&gt;
+  </pre>
+
+  <h3>⚙️ CÓMO FUNCIONA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+class MiBadge extends HTMLElement {
+  connectedCallback() {
+    // 1. Obtener el tipo
+    const tipo = this.getAttribute('tipo') || 'info';
+    
+    // 2. Definir estilos
+    const estilos = {
+      success: { bg: '#d4edda', color: '#155724', border: '#c3e6cb' },
+      info: { bg: '#d1ecf1', color: '#0c5460', border: '#bee5eb' },
+      warning: { bg: '#fff3cd', color: '#856404', border: '#ffeeba' },
+      danger: { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb' }
+    };
+    
+    // 3. Crear el badge
+    const estilo = estilos[tipo];
+    const span = document.createElement('span');
+    span.style.cssText = `
+      display: inline-block;
+      padding: 6px 12px;
+      background: ${estilo.bg};
+      color: ${estilo.color};
+      border: 1px solid ${estilo.border};
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+    `;
+    
+    span.textContent = this.textContent;
+    this.innerHTML = '';
+    this.appendChild(span);
+  }
+}
+
+// 4. Registrar
+customElements.define('mi-badge', MiBadge);
+  </pre>
+</div>
+
+<!-- ========== EJEMPLO 4: CONTADOR ========== -->
+<div class="ejemplo">
+  <h2>4️⃣ CONTADOR (Interactivo)</h2>
+
+  <div class="info">
+    <strong>¿Qué hace?</strong> Crea un contador que sube y baja al hacer clic.
+  </div>
+
+  <h3>📺 RESULTADO:</h3>
+  <div class="demo" style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <mi-contador inicial="0"></mi-contador>
+    <mi-contador inicial="10"></mi-contador>
+    <mi-contador inicial="50"></mi-contador>
+  </div>
+
+  <h3>📝 CÓMO SE USA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+&lt;mi-contador inicial="0"&gt;&lt;/mi-contador&gt;
+&lt;mi-contador inicial="10"&gt;&lt;/mi-contador&gt;
+  </pre>
+
+  <h3>⚙️ CÓMO FUNCIONA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+class MiContador extends HTMLElement {
+  connectedCallback() {
+    // 1. Obtener valor inicial
+    this.valor = parseInt(this.getAttribute('inicial')) || 0;
+    this.render();
+  }
+
+  render() {
+    // 2. Crear estructura
+    const div = document.createElement('div');
+    div.style.cssText = `
+      padding: 20px;
+      border: 2px solid #3498db;
+      border-radius: 8px;
+      text-align: center;
+      background: #ecf0f1;
+      min-width: 150px;
+    `;
+
+    // 3. Botón menos
+    const btnMenos = document.createElement('button');
+    btnMenos.textContent = '−';
+    btnMenos.style.cssText = 'padding: 10px 15px; margin: 0 10px; background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1.2em;';
+    btnMenos.onclick = () => {
+      this.valor--;
+      this.render();
+    };
+
+    // 4. Mostrar número
+    const span = document.createElement('span');
+    span.style.cssText = 'font-size: 2em; margin: 0 20px; font-weight: bold;';
+    span.textContent = this.valor;
+
+    // 5. Botón más
+    const btnMas = document.createElement('button');
+    btnMas.textContent = '+';
+    btnMas.style.cssText = 'padding: 10px 15px; margin: 0 10px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1.2em;';
+    btnMas.onclick = () => {
+      this.valor++;
+      this.render();
+    };
+
+    // 6. Agregar al contenedor
+    div.appendChild(btnMenos);
+    div.appendChild(span);
+    div.appendChild(btnMas);
+
+    this.innerHTML = '';
+    this.appendChild(div);
+  }
+}
+
+// 7. Registrar
+customElements.define('mi-contador', MiContador);
+  </pre>
+</div>
+
+<!-- ========== EJEMPLO 5: MODAL ========== -->
+<div class="ejemplo">
+  <h2>5️⃣ MODAL (Ventana emergente)</h2>
+
+  <div class="info">
+    <strong>¿Qué hace?</strong> Crea una ventana emergente que aparece cuando haces clic.
+  </div>
+
+  <h3>📺 RESULTADO:</h3>
+  <div class="demo">
+    <button onclick="document.querySelector('mi-modal').abrir()" 
+            style="padding: 12px 24px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+      📬 Abrir Modal
+    </button>
+
+    <mi-modal titulo="¡Bienvenido!">
+      <p>Este es un Web Component modal. Es un componente reutilizable que funciona en cualquier proyecto.</p>
+      <p>Haz clic en "Cerrar" para cerrar esta ventana.</p>
+    </mi-modal>
+  </div>
+
+  <h3>📝 CÓMO SE USA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+&lt;!-- El botón que abre el modal --&gt;
+&lt;button onclick="document.querySelector('mi-modal').abrir()"&gt;
+  Abrir
+&lt;/button&gt;
+
+&lt;!-- El componente modal --&gt;
+&lt;mi-modal titulo="Mi Título"&gt;
+  Contenido aquí
+&lt;/mi-modal&gt;
+  </pre>
+
+  <h3>⚙️ CÓMO FUNCIONA:</h3>
+  <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto;">
+class MiModal extends HTMLElement {
+  connectedCallback() {
+    // 1. Obtener el título
+    this.titulo = this.getAttribute('titulo') || 'Modal';
+    this.render();
+  }
+
+  render() {
+    // 2. Crear el fondo oscuro
+    const fondo = document.createElement('div');
+    fondo.id = 'fondo';
+    fondo.style.cssText = `
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+    `;
+
+    // 3. Crear el contenido del modal
+    const contenido = document.createElement('div');
+    contenido.style.cssText = `
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 500px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    `;
+
+    // 4. Título
+    const h2 = document.createElement('h2');
+    h2.textContent = this.titulo;
+    h2.style.marginTop = '0';
+
+    // 5. Contenido del usuario
+    const contenidoSlot = document.createElement('div');
+    contenidoSlot.innerHTML = this.innerHTML;
+
+    // 6. Botón cerrar
+    const btn = document.createElement('button');
+    btn.textContent = 'Cerrar';
+    btn.style.cssText = `
+      padding: 10px 20px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    `;
+    btn.onclick = () => this.cerrar();
+
+    // 7. Armar todo
+    contenido.appendChild(h2);
+    contenido.appendChild(contenidoSlot);
+    contenido.appendChild(btn);
+    fondo.appendChild(contenido);
+
+    this.innerHTML = '';
+    this.appendChild(fondo);
+  }
+
+  abrir() {
+    this.querySelector('#fondo').style.display = 'block';
+  }
+
+  cerrar() {
+    this.querySelector('#fondo').style.display = 'none';
+  }
+}
+
+// 8. Registrar
+customElements.define('mi-modal', MiModal);
+  </pre>
+</div>
+
+<!-- ========== INFORMACIÓN FINAL ========== -->
+<div class="ejemplo" style="border-top-color: #27ae60;">
+  <h2>✅ ¿Entendiste la idea?</h2>
+  
+  <div class="info">
+    <p><strong>Lo más importante:</strong></p>
+    <ul style="margin-left: 20px; margin-top: 10px;">
+      <li>Cada Web Component es una clase que extiende HTMLElement</li>
+      <li>El método connectedCallback() se ejecuta cuando el componente aparece</li>
+      <li>Usamos getAttribute() para leer los atributos HTML</li>
+      <li>customElements.define() registra el componente</li>
+      <li>Luego usas el componente como un elemento HTML normal</li>
+    </ul>
+  </div>
+
+  <h3>🎯 Próximos pasos:</h3>
+  <ol style="margin-left: 20px;">
+    <li>Modifica los colores en cada componente</li>
+    <li>Intenta crear un nuevo componente simple (ej: un saludo personalizado)</li>
+    <li>Agrega más métodos a los componentes</li>
+    <li>Combina varios componentes juntos</li>
+  </ol>
+</div>
+
+<script>
+// ========== COMPONENTE 1: TARJETA ==========
+class MiTarjeta extends HTMLElement {
+  connectedCallback() {
+    const titulo = this.getAttribute('titulo');
+    const subtitulo = this.getAttribute('subtitulo');
+    const color = this.getAttribute('color') || 'blue';
+    
+    const colores = {
+      blue: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)',
+      pink: 'linear-gradient(135deg, #e91e63 0%, #c2185b 100%)',
+      green: 'linear-gradient(135deg, #27ae60 0%, #229954 100%)'
+    };
+
+    this.innerHTML = `
+      <div style="padding: 20px; border-radius: 8px; 
+                  background: ${colores[color]}; 
+                  color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+        <h3 style="margin: 0 0 5px 0; font-size: 1.3em;">${titulo}</h3>
+        <small style="opacity: 0.9;">${subtitulo}</small>
+        <p style="margin: 15px 0 0 0; opacity: 0.95;"><slot></slot></p>
+      </div>
+    `;
+  }
+}
+customElements.define('mi-tarjeta', MiTarjeta);
+
+// ========== COMPONENTE 2: BOTÓN ==========
+class MiBoton extends HTMLElement {
+  connectedCallback() {
+    const tipo = this.getAttribute('tipo') || 'primary';
+    const colores = {
+      primary: '#3498db',
+      success: '#27ae60',
+      danger: '#e74c3c',
+      warning: '#f39c12'
+    };
+    
+    const btn = document.createElement('button');
+    btn.style.cssText = `
+      padding: 12px 24px;
+      background: ${colores[tipo]};
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      transition: all 0.3s;
+    `;
+    
+    btn.textContent = this.textContent; /*esto significa que el texto del botón es el contenido del elemento*/
+    btn.onmouseover = () => btn.style.transform = 'scale(1.05)';
+    btn.onmouseout = () => btn.style.transform = 'scale(1)';
+    btn.onclick = () => alert('¡Clic en: ' + this.textContent);
+    
+    this.innerHTML = '';/*esto significa que el elemento HTML se vacía antes de añadir el botón*/
+    this.appendChild(btn);/*esto significa que el botón se añade al elemento HTML*/
+  }
+}
+customElements.define('mi-boton', MiBoton);
+
+// ========== COMPONENTE 3: BADGE ==========
+class MiBadge extends HTMLElement {
+  connectedCallback() {
+    const tipo = this.getAttribute('tipo') || 'info';
+    const estilos = {
+      success: { bg: '#d4edda', color: '#155724', border: '#c3e6cb' },
+      info: { bg: '#d1ecf1', color: '#0c5460', border: '#bee5eb' },
+      warning: { bg: '#fff3cd', color: '#856404', border: '#ffeeba' },
+      danger: { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb' }
+    };
+    
+    const estilo = estilos[tipo];
+    const span = document.createElement('span');
+    span.style.cssText = `
+      display: inline-block;
+      padding: 6px 12px;
+      background: ${estilo.bg};
+      color: ${estilo.color};
+      border: 1px solid ${estilo.border};
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+    `;
+    span.textContent = this.textContent;
+    
+    this.innerHTML = '';
+    this.appendChild(span);
+  }
+}
+customElements.define('mi-badge', MiBadge);
+
+// ========== COMPONENTE 4: CONTADOR ==========
+class MiContador extends HTMLElement {
+  connectedCallback() {
+    this.valor = parseInt(this.getAttribute('inicial')) || 0;
+    this.render();
+  }
+
+  render() {
+    const div = document.createElement('div');
+    div.style.cssText = `
+      padding: 20px;
+      border: 2px solid #3498db;
+      border-radius: 8px;
+      text-align: center;
+      background: #ecf0f1;
+      min-width: 150px;
+    `;
+
+    const btnMenos = document.createElement('button');
+    btnMenos.textContent = '−';
+    btnMenos.style.cssText = 'padding: 10px 15px; margin: 0 10px; background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1.2em;';
+    btnMenos.onclick = () => {
+      this.valor--;
+      this.render();
+    };
+
+    const span = document.createElement('span');
+    span.style.cssText = 'font-size: 2em; margin: 0 20px; font-weight: bold;';
+    span.textContent = this.valor;
+
+    const btnMas = document.createElement('button');
+    btnMas.textContent = '+';
+    btnMas.style.cssText = 'padding: 10px 15px; margin: 0 10px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1.2em;';
+    btnMas.onclick = () => {
+      this.valor++;
+      this.render();
+    };
+
+    div.appendChild(btnMenos);
+    div.appendChild(span);
+    div.appendChild(btnMas);
+
+    this.innerHTML = '';
+    this.appendChild(div);
+  }
+}
+customElements.define('mi-contador', MiContador);
+
+// ========== COMPONENTE 5: MODAL ==========
+class MiModal extends HTMLElement {
+  connectedCallback() {
+    this.titulo = this.getAttribute('titulo') || 'Modal';
+    this.render();
+  }
+
+  render() {
+    const fondo = document.createElement('div');
+    fondo.id = 'fondo';
+    fondo.style.cssText = `
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+    `;
+
+    const contenido = document.createElement('div');
+    contenido.style.cssText = `
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 500px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    `;
+
+    const h2 = document.createElement('h2');
+    h2.textContent = this.titulo;
+    h2.style.marginTop = '0';
+
+    const contenidoSlot = document.createElement('div');
+    contenidoSlot.innerHTML = this.innerHTML;
+
+    const btn = document.createElement('button');
+    btn.textContent = 'Cerrar';
+    btn.style.cssText = `
+      padding: 10px 20px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    `;
+    btn.onclick = () => this.cerrar();
+
+    contenido.appendChild(h2);
+    contenido.appendChild(contenidoSlot);
+    contenido.appendChild(btn);
+    fondo.appendChild(contenido);
+
+    this.innerHTML = '';
+    this.appendChild(fondo);
+  }
+
+  abrir() {
+    this.querySelector('#fondo').style.display = 'block';
+  }
+
+  cerrar() {
+    this.querySelector('#fondo').style.display = 'none';
+  }
+}
+customElements.define('mi-modal', MiModal);
+</script>
+
+</body>
+</html>

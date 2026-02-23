@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>023 - Lazy Loading</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 { color: #2c3e50; }
+    h2 { color: #3498db; margin-top: 30px; }
+    .image-container {
+      margin: 30px 0;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin: 10px 0;
+      background: #ddd;
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #ddd;
+      border-top: 3px solid #3498db;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .code-block {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.9em;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
+    .info {
+      background: #e3f2fd;
+      padding: 15px;
+      border-left: 4px solid #2196F3;
+      border-radius: 4px;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🖼️ Lazy Loading - Carga Perezosa de Imágenes</h1>
+
+<div class="info">
+  <strong>¿Qué es?</strong> Carga imágenes solo cuando el usuario las va a ver. Mejora rendimiento significativamente.
+</div>
+
+<!-- ========== MÉTODO 1: LAZY LOADING NATIVO ========== -->
+<h2>1️⃣ Lazy Loading Nativo (HTML5)</h2>
+
+<div class="image-container">
+  <h3>Método más simple - solo agregar loading="lazy"</h3>
+  <img 
+    src="img/Ferrari1.jpg" 
+    alt="Ferrari - Imagen 1"
+    loading="lazy">
+  
+  <img 
+    src="img/workplace.jpg" 
+    alt="Workplace - Imagen 2"
+    loading="lazy">
+  
+  <img 
+    src="img/Ferrari1.jpg" 
+    alt="Ferrari - Imagen 3"
+    loading="lazy">
+</div>
+
+<div class="code-block">
+&lt;!-- LAZY LOADING NATIVO --&gt;
+&lt;img 
+  src="imagen.jpg" 
+  alt="Descripción"
+  loading="lazy"&gt;
+
+&lt;!-- Valores posibles para loading: --&gt;
+&lt;!-- loading="lazy"   → Carga perezosa --&gt;
+&lt;!-- loading="eager"  → Carga inmediata (default) --&gt;
+&lt;!-- loading="auto"   → Decisión del navegador --&gt;
+</div>
+
+<!-- ========== MÉTODO 2: LAZY LOADING CON SRCSET ========== -->
+<h2>2️⃣ Lazy Loading + Imágenes Responsivas</h2>
+
+<div class="image-container">
+  <h3>Combina lazy loading con diferentes resoluciones</h3>
+  <img 
+    src="img/Ferrari1.jpg" 
+    alt="Imagen responsiva - Ferrari"
+    loading="lazy">
+</div>
+
+<div class="code-block">
+&lt;img 
+  src="imagen-small.jpg"
+  srcset="imagen-small.jpg 400w,
+          imagen-medium.jpg 800w,
+          imagen-large.jpg 1200w"
+  sizes="(max-width: 600px) 100vw,
+         (max-width: 1000px) 50vw,
+         33vw"
+  alt="Imagen"
+  loading="lazy"&gt;
+</div>
+
+<!-- ========== MÉTODO 3: LAZY LOADING CON INTERSECTION OBSERVER ========== -->
+<h2>3️⃣ Lazy Loading Programado (Intersection Observer API)</h2>
+
+<div class="image-container">
+  <h3>Control manual con Intersection Observer</h3>
+  
+  <img 
+    class="lazy-img" 
+    data-src="img/workplace.jpg"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Crect fill='%23ddd' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23999'%3ECargando...%3C/text%3E%3C/svg%3E"
+    alt="Workplace - Imagen con IO">
+  
+  <img 
+    class="lazy-img" 
+    data-src="img/Ferrari1.jpg"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Crect fill='%23ddd' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23999'%3ECargando...%3C/text%3E%3C/svg%3E"
+    alt="Ferrari - Imagen con IO">
+  
+  <img 
+    class="lazy-img" 
+    data-src="img/workplace.jpg"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Crect fill='%23ddd' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23999'%3ECargando...%3C/text%3E%3C/svg%3E"
+    alt="Workplace - Tercera imagen con IO">
+</div>
+
+<div class="code-block">
+&lt;!-- HTML --&gt;
+&lt;img 
+  class="lazy-img"
+  data-src="imagen.jpg"
+  src="placeholder.svg"
+  alt="Imagen"&gt;
+
+&lt;script&gt;
+// INTERSECTION OBSERVER PARA LAZY LOADING
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src;
+      img.classList.add('loaded');
+      observer.unobserve(img);
+    }
+  });
+}, {
+  rootMargin: '50px' // Cargar 50px antes de ser visible
+});
+
+// Observar todas las imágenes lazy
+document.querySelectorAll('.lazy-img').forEach(img => {
+  observer.observe(img);
+});
+&lt;/script&gt;
+</div>
+
+<!-- ========== MÉTODO 4: LAZY LOADING CON VIDEO ========== -->
+<h2>4️⃣ Lazy Loading en Videos</h2>
+
+<div class="image-container">
+  <h3>También funciona con elementos de video</h3>
+  <video 
+    loading="lazy"
+    width="100%" 
+    height="auto"
+    controls
+    style="background: #000; border-radius: 6px;">
+    <source 
+      src="https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4" 
+      type="video/mp4">
+    Tu navegador no soporta videos HTML5
+  </video>
+</div>
+
+<div class="code-block">
+&lt;video loading="lazy" width="100%" controls&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+</div>
+
+<!-- ========== MÉTODO 5: LAZY LOADING EN IFRAMES ========== -->
+<h2>5️⃣ Lazy Loading en iframes</h2>
+
+<div class="image-container">
+  <h3>Carga diferida de contenido embebido</h3>
+  <iframe 
+    loading="lazy"
+    width="100%" 
+    height="400"
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+    frameborder="0" 
+    allowfullscreen
+    style="border-radius: 6px;">
+  </iframe>
+</div>
+
+<div class="code-block">
+&lt;iframe 
+  loading="lazy"
+  width="100%" 
+  height="400"
+  src="https://www.youtube.com/embed/VIDEOID"
+  frameborder="0" 
+  allowfullscreen&gt;
+&lt;/iframe&gt;
+</div>
+
+<!-- ========== RESUMEN ========== -->
+<h2>📊 Comparación de Métodos</h2>
+
+<div class="info">
+  <strong>Método 1 - loading="lazy":</strong> Más simple, soporte moderno<br>
+  <strong>Método 2 - Intersection Observer:</strong> Control total, compatible con navegadores antiguos<br>
+  <strong>Método 3 - Librerías (LazyLoad.js):</strong> Máxima compatibilidad, más JS<br>
+  <strong>🏆 Recomendado:</strong> Combina loading="lazy" nativo + Intersection Observer como fallback
+</div>
+
+<script>
+// ========== INTERSECTION OBSERVER PARA LAZY LOADING ==========
+const observerOptions = {
+  root: null,                    // Viewport actual
+  rootMargin: '50px',            // Cargar 50px antes de ser visible
+  threshold: 0                   // Se activa cuando comienza a verse
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    // Si la imagen está visible
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      
+      // Cargar imagen real
+      img.src = img.dataset.src;
+      img.classList.add('loaded');
+      
+      // Dejar de observar
+      observer.unobserve(img);
+    }
+  });
+}, observerOptions);
+
+// Observar todas las imágenes lazy
+document.querySelectorAll('.lazy-img').forEach(img => {
+  observer.observe(img);
+});
+
+// ========== ESTADÍSTICAS DE CARGA ==========
+console.log('📊 Lazy Loading activado:');
+console.log('- Imágenes nativas con loading="lazy": 3');
+console.log('- Imágenes con Intersection Observer: 3');
+console.log('- Total de imágenes: 6');
+console.log('- Abre DevTools (F12) → Network para ver cómo se cargan');
+</script>
+
+</body>
+</html>

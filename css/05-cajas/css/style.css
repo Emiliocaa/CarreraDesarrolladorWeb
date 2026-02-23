@@ -1,0 +1,40 @@
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+body{
+    padding: 40px;
+
+}
+#cajas{
+    max-width: 1035px;
+    border:2px solid #000;
+}
+
+.caja{
+    display: block;/*significa que es un elemento de bloque*/
+    width: 250px;
+    height: 250px;
+    background-color: lightblue;
+    border: 10px solid  red ;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    margin-left: 25px;
+    padding: 20px;
+    padding-bottom: 34px;
+    float: left;/*significa que se desplazan hacia la izquierda, es necesario que display sea block*/
+    /*float: none */
+}
+
+.caja p {
+    font-weight: bold;
+    text-align: center;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 250px;
+}
+.clearfix{
+    float: none;/*no flota*/
+    clear: both; /*limpia los flotados*/
+}

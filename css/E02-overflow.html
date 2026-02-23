@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de overflow en CSS</title>
+  <style>
+    .contenedor {
+      width: 200px;
+      height: 100px;
+      border: 2px solid #333;
+      margin-bottom: 20px;
+      padding: 5px;
+    }
+    .visible {
+      overflow: visible;
+      background: #e0f7fa;
+    }
+    .hidden {
+      overflow: hidden;
+      background: #ffe0b2;
+    }
+    .scroll {
+      overflow: scroll;
+      background: #c8e6c9;
+    }
+    .auto {
+      overflow: auto;
+      background: #d1c4e9;
+    }
+    .contenido {
+      width: 300px;
+      height: 150px;
+      background: #fff;
+      border: 1px dashed #888;
+    }
+  </style>
+</head>
+<body>
+  <h2>overflow: visible (por defecto)</h2>
+  <div class="contenedor visible">
+    <div class="contenido">Este contenido se desborda fuera del contenedor.</div>
+  </div>
+
+  <h2>overflow: hidden</h2>
+  <div class="contenedor hidden">
+    <div class="contenido">El contenido que se sale del contenedor está oculto.</div>
+  </div>
+
+  <h2>overflow: scroll</h2>
+  <div class="contenedor scroll">
+    <div class="contenido">Aparecen barras de desplazamiento siempre, aunque no sean necesarias.</div>
+  </div>
+
+  <h2>overflow: auto</h2>
+  <div class="contenedor auto">
+    <div class="contenido">Las barras de desplazamiento aparecen solo si es necesario.</div>
+  </div>
+</body>
+</html>

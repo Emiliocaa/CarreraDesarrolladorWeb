@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo sencillo de video en HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1 { color: #1976d2; }
+    .explicacion { background: #e3f2fd; padding: 10px; border-radius: 6px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo de video en HTML</h1>
+  <div class="explicacion">
+    El elemento <code>&lt;video&gt;</code> permite mostrar videos en la web. Puedes controlar la reproducción, el volumen y el tamaño.<br>
+    Los atributos más usados son:
+    <ul>
+      <li><strong>controls</strong>: Muestra los controles de reproducción.</li>
+      <li><strong>width</strong> y <strong>height</strong>: Definen el tamaño del video.</li>
+      <li><strong>autoplay</strong>: El video comienza automáticamente (no recomendado sin muted).</li>
+      <li><strong>loop</strong>: El video se repite al terminar.</li>
+      <li><strong>muted</strong>: El video inicia sin sonido.</li>
+      <li><strong>poster</strong>: Imagen que se muestra antes de reproducir.</li>
+    </ul>
+  </div>
+  <!-- Ejemplo básico -->
+  <video width="400" controls poster="https://www.w3schools.com/html/img_girl.jpg">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+    Tu navegador no soporta el elemento video.
+  </video>
+  <p><strong>Explicación:</strong> El video se muestra con controles y una imagen de portada. Si el navegador no soporta video, se muestra el texto alternativo.</p>
+</body>
+</html>

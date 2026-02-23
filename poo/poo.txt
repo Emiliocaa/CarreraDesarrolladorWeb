@@ -1,0 +1,39 @@
+La diferencia entre la programación orientada a objetos (POO) y la programación estructurada
+radica en su enfoque y organización del código:
+
+Estructurada: Es un estilo de programación que se basa en procedimientos y funciones para controlar el flujo de ejecución.
+POO: Es un paradigma de programación que utiliza objetos y clases para modelar problemas y soluciones.
+
+typescript es un lenguaje de programación libre y de código abierto,
+cuyo código fuente está disponible públicamente y se distribuye bajo una licencia
+que permite su uso, modificación y redistribución sin restricciones.
+es 85% javascript, se nos añade un superset de caracteristicas y funcionalidades
+como tipado fuerte (lo que permite detectar errores durante la fase del desarrollo),
+mejoras en poo.
+
+TypeScript requiere un proceso de compilación previo 
+para convertir su sintaxis en código JavaScript válido
+y esta Desarrollado y mantenido por Microsoft.
+
+para instalar typescript debo tener instalado nodejs 
+
+nodejs es un entorno de ejecucion para javascript (podemos ejecutar javascript fuera del navegador).
+posee un gestor de paquetes, npm.
+
+INSTALAR NodeJS:
+https://nodejs.org/en/download (elijo lts)
+luego en el cmd me dice la version.. node -v
+y para ejecutarlo.. node
+
+INSTALAR TypeScript:
+en la consola cmd=
+npm install -g typescript  (npm es el comando para manejar node ,-g de forma global)
+para saber q version tengo=
+tsc -v
+como funciona:debo crear un archivo .ts y escribir codigo ahi luego compilar
+para compilar: desde la consola (cmd) ir a la carpeta js y colocar este comando..
+tsc 02-hola-mundo.ts <-(nombre del archivo) y se va a generar siguiendo el ejemplo un hola mundo con extensión js ,en el html dobo enlazar este archivo.
+[por cada cambio hay q compilar]
+PARA NO TENER Q COMPILAR A CADA RATO UTILIZANDO LA CONSOLA Cygwin64 Terminal SE DEBE INGRESAR ESTE COMANDO EN LA RUTA DE TU PROYECTO <-(posicionado en la carpeta js)
+
+tsc -w *.ts  (inspecciona todos los ficheros ts)

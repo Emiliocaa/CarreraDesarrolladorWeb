@@ -1,0 +1,32 @@
+
+
+.container {
+    color: rgba(98, 127, 163, 0.3);/*el cuarto elemento da la opacidad, total es 1 minima opacidad 0*/
+    color: hsl(133, 100%, 50%); /*el primer elemento es el color, segundo la saturacion, tercero la luminosidad*/
+    color: hsla(133, 100%, 50%, 0.5);/*el ultimo elemento es la transparencia*/
+    color: hwb(232 26% 30% /0.3);/*primero el color, sedundo blancura, tercero negrura, cuarto transparencia*/
+}
+h1{
+   color: blue;
+   font-family: 'Courier New', Courier, monospace;
+   font-weight: 100;/*hasta ahora utilizabamos normal o bold*/ 
+}
+.container{
+    background-color: #4caf4f;
+    background-color: rgb(179, 80, 176);
+    filter: blur(5px);/*lo que hace es aplicar efecto borroso, a mas px mas borroso*/
+    filter: brightness(200%);/*le damos mas brillo */
+    filter: contrast(200%);/*le damos mas contraste*/
+    filter: grayscale(50%);/*le aumentamos la escala de gris*/
+    filter: hue-rotate(90deg);/*movemos el color al 90% del circulo cromatico*/
+    filter: hue-rotate(-90deg);/*nos novemos en el sentido contrario del circulo cromatico para añadir esos colores*/
+    filter: invert(100%);/*invierte el 100% del color*/
+    filter: opacity(100%);
+    filter: saturate(200%);
+    filter: sepia(100%);
+    filter: drop-shadow(5px 5px 5px red);
+    filter: blur(3px) brightness(120%) contrast(80%) hue-rotate(45deg);
+    
+
+
+}

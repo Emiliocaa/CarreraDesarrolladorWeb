@@ -1,0 +1,287 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;/*significa que no hay margen alrededor del cuerpo del documento */
+    padding: 0;/*significa que no hay padding alrededor del cuerpo del documento */
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.main-header {
+    background: #333;
+    color: #fff;
+    padding: 1rem 0;/*signime pfica que no hay padding alrededor del encabezado principal */
+    text-align: center;
+    margin-bottom: 20px;/*significa que hay un margen de 20px debajo del encabezado principal */
+    margin-top: 0;
+}
+
+.main-header h1 {
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    margin: auto;/*significa que el contenedor se centra horizontalmente */
+    overflow: hidden;/*significa que el contenedor oculta cualquier contenido que exceda sus límites */
+    padding: 20px 0;
+}
+
+.example {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    height: auto;
+}
+
+.example h2 {
+    color: #007bff;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.example div {
+    width: 100%;
+    height: 200px;
+    border: 2px solid #ccc;
+    margin-top: 10px;
+    display: flex;/*significa que */
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.example code {
+    display: block;/*significa que el código se muestra como un bloque */
+    background: #e9e9e9;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #c0392b;
+}
+
+/* 1. Background Color */
+.bg-color-example {
+    background-color: #3498db;
+}
+
+/* 2. Background Image Simple */
+.bg-image-simple {
+    background-image: url('../css/imgdesc/abstract-1.jpg');
+    background-repeat: repeat;
+}
+
+
+/* 3. Background Repeat X */
+.bg-repeat-x {
+    background-image: url('../css/imgdesc/pattern-1.jpg');
+    background-repeat: repeat-x;
+    background-size: auto 100px;
+}
+
+/* 4. Background Repeat Y */
+.bg-repeat-y {
+    background-image: url('../css/imgdesc/pattern-1.jpg');
+    background-repeat: repeat-y;
+    background-size: 100px auto;
+}
+
+/* 5. Background No-Repeat */
+.bg-no-repeat {
+    background-image: url('../css/imgdesc/abstract-2.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* 6. Background Position Center */
+.bg-position-center {
+    background-image: url('../css/imgdesc/abstract-3.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* 7. Background Position Top Left */
+.bg-position-topleft {
+    background-image: url('../css/imgdesc/abstract-3.jpg');
+    background-repeat: no-repeat;
+    background-position: top left;
+    background-size: cover;
+}
+
+/* 8. Background Position Bottom Right */
+.bg-position-bottomright {
+    background-image: url('../css/imgdesc/abstract-3.jpg');
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: cover;
+}
+
+/* 9. Background Size Cover */
+.bg-size-cover {
+    background-image: url('../css/imgdesc/landscape-1.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* 10. Background Size Contain */
+.bg-size-contain {
+    background-image: url('../css/imgdesc/landscape-1.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    background-color: #e0e0e0;
+}
+
+/* 11. Background Size Custom */
+.bg-size-custom {
+    background-image: url('../css/imgdesc/abstract-2.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 200px 150px;
+    background-color: #f8f8f8;
+}
+
+/* 12. Background Attachment Fixed */
+.bg-attachment-fixed {
+    background-image: url('../css/imgdesc/abstract-2.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* 13. Background Attachment Scroll */
+.bg-attachment-scroll {
+    background-image: url('../css/imgdesc/abstract-2.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: scroll;
+}
+
+/* 14. Gradiente Lineal */
+.gradient-linear {
+    background: linear-gradient(to right, #ff6b6b, #4ecdc4);
+}
+
+/* 15. Gradiente Lineal Vertical */
+.gradient-linear-vertical {
+    background: linear-gradient(to bottom, #667eea, #764ba2);
+}
+
+/* 16. Gradiente Lineal Diagonal */
+.gradient-linear-diagonal {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+}
+
+/* 17. Gradiente Lineal con Paradas */
+.gradient-stops {
+    background: linear-gradient(to right, red 0%, yellow 25%, green 50%, blue 75%, purple 100%);
+}
+
+/* 18. Gradiente Radial */
+.gradient-radial {
+    background: radial-gradient(circle, #ff6b6b, #4ecdc4);
+}
+
+/* 19. Gradiente Radial Elipse */
+.gradient-radial-ellipse {
+    background: radial-gradient(ellipse, #667eea, #764ba2);
+}
+
+/* 20. Múltiples Fondos */
+.multi-background {
+    background-image: 
+        linear-gradient(rgba(255, 107, 107, 0.5), rgba(78, 205, 196, 0.5)), 
+        url('../css/imgdesc/abstract-5.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 21. Background Clip */
+.bg-clip-text {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(to right, #ff6b6b, #4ecdc4);
+    font-size: 3em;
+    font-weight: bold;
+    text-align: center;
+    height: auto;
+    border: none;
+    text-shadow: none;
+}
+
+/* 22. Background Origin */
+.bg-origin-example {
+    padding: 20px;
+    border: 10px dashed #ccc;
+    background-image: url('../css/imgdesc/abstract-2.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-origin: padding-box; /* or border-box, content-box */
+}
+
+/* 23. Shorthand Background */
+.bg-shorthand {
+    background: url('../css/imgdesc/abstract-5.jpg') no-repeat center / cover #f0f0f0;
+}
+
+/* 24. Background Blend Mode */
+.bg-blend-multiply {
+    background-image: 
+        linear-gradient(to right, rgba(0, 123, 255, 0.7), rgba(40, 167, 69, 0.7)),
+        url('../css/imgdesc/abstract-6.jpg');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+}
+
+/* 25. Combinación Completa */
+.bg-complete {
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+        url('../css/imgdesc/abstract-6.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+}
+
+.bg-complete h3 {
+    font-size: 2.5em;
+    margin: 0;
+}
+
+.bg-complete p {
+    font-size: 1.2em;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: #fff;
+    margin-top: 30px;
+}
+
+/*BACKGROUND OTRA OPCION CODIFICACION*/
+/*dentro de background general aplicamos multiples variables*/
+/*background:#ffffff url("img_tree.png") no repeat right top*/

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .testbtn {
+    background-color: #04AA6D;
+    color: white;
+    font-size: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    }
+
+    .testbtn:hover {
+    background-color: #059862;
+    }
+        .icon-btn {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .link-btn {
+            background: #ff9800;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-large {
+            font-size: 22px;
+            padding: 18px 32px;
+        }
+        .btn-small {
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+        .outline-btn {
+            background: transparent;
+            color: #04AA6D;
+            border: 2px solid #04AA6D;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .outline-btn:hover {
+            background: #04AA6D;
+            color: white;
+        }
+        .circle-btn {
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Buttons</h1>
+
+    <p>Default button with no styling:</p>
+    <button>Click me</button>
+
+    <p>Styled button:</p>
+    <button class="testbtn">Green Button</button>
+    <br><br>
+    <button disabled>Disabled Button</button>
+    <br><br>
+    <button onclick="alert('Hello!')">Click Me</button>
+    <br><br>
+    <button type="button">Normal Button</button>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+    
+    <hr>
+    <h2>Botón con ícono</h2>
+    <button class="icon-btn"><span>🔍</span>Buscar</button>
+
+    <h2>Botón como enlace</h2>
+    <a href="https://www.google.com" class="link-btn" target="_blank">Ir a Google</a>
+
+    <h2>Botones de diferentes tamaños</h2>
+    <button class="testbtn btn-large">Grande</button>
+    <button class="testbtn btn-small">Pequeño</button>
+
+    <h2>Botón outline</h2>
+    <button class="outline-btn">Outline</button>
+
+    <h2>Botón circular</h2>
+    <button class="circle-btn">+</button>
+</body>
+</html>

@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía completa de accesibilidad web con ARIA">
+  <meta name="theme-color" content="#2c3e50">
+  <title>021 - Accesibilidad Web con ARIA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2c3e50;
+      --accent: #3498db;
+      --success: #27ae60;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: white;
+      padding: 8px;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    header p {
+      margin: 10px 0 0 0;
+      opacity: 0.9;
+    }
+
+    nav[aria-label="Navegación principal"] {
+      background: var(--accent);
+      padding: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    nav li {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    nav a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 15px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: rgba(0,0,0,0.2);
+      outline: 2px solid white;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    .seccion {
+      margin-bottom: 40px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    .seccion h2 {
+      color: var(--primary);
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ejemplo {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .ejemplo h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    code {
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    pre {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    .demo {
+      background: #fff9c4;
+      padding: 20px;
+      margin: 15px 0;
+      border: 2px solid var(--warning);
+      border-radius: 4px;
+    }
+
+    .demo h5 {
+      margin-top: 0;
+      color: var(--warning);
+    }
+
+    /* Estilos para formularios accesibles */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 500px;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      font-size: 1em;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    }
+
+    input:invalid {
+      border-color: var(--danger);
+    }
+
+    .form-help {
+      display: block;
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .error {
+      color: var(--danger);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    /* Botones accesibles */
+    button {
+      padding: 12px 24px;
+      margin: 5px 5px 5px 0;
+      border: none;
+      border-radius: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2980b9;
+    }
+
+    .btn-primary:focus {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #229954;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+
+    /* Alertas accesibles */
+    .alert {
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      border-color: var(--success);
+      color: #155724;
+    }
+
+    .alert-warning {
+      background: #fff3cd;
+      border-color: var(--warning);
+      color: #856404;
+    }
+
+    .alert-danger {
+      background: #f8d7da;
+      border-color: var(--danger);
+      color: #721c24;
+    }
+
+    .alert-info {
+      background: #d1ecf1;
+      border-color: var(--accent);
+      color: #0c5460;
+    }
+
+    /* Modal accesible */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 500px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      color: #aaa;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-modal:hover,
+    .close-modal:focus {
+      color: var(--primary);
+      outline: 2px solid var(--accent);
+    }
+
+    /* Pestañas accesibles */
+    .tabs {
+      margin: 20px 0;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 10px;
+      border-bottom: 2px solid #ddd;
+      margin-bottom: 20px;
+    }
+
+    .tab-button {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      color: #666;
+      transition: all 0.3s;
+    }
+
+    .tab-button[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-button:hover {
+      color: var(--primary);
+    }
+
+    .tab-button:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 4px;
+    }
+
+    .tab-panel[aria-hidden="false"] {
+      display: block;
+    }
+
+    /* Lista de verificación accesible */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      padding: 12px;
+      margin: 10px 0;
+      background: white;
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    /* Live region */
+    [aria-live] {
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .aria-live-polite {
+      background: #e8f5e9;
+      border: 2px solid var(--success);
+    }
+
+    .aria-live-assertive {
+      background: #ffebee;
+      border: 2px solid var(--danger);
+    }
+
+    /* Breadcrumb accesible */
+    nav[aria-label="Ruta"] {
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .breadcrumb li::after {
+      content: " / ";
+      margin-left: 10px;
+      color: #999;
+    }
+
+    .breadcrumb li:last-child::after {
+      content: "";
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover,
+    .breadcrumb a:focus {
+      text-decoration: underline;
+      outline: 2px solid var(--accent);
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover,
+    footer a:focus {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+      }
+
+      nav li {
+        min-width: auto;
+      }
+
+      .tab-buttons {
+        flex-wrap: wrap;
+      }
+
+      header h1 {
+        font-size: 1.8em;
+      }
+    }
+
+    /* Visualmente oculto pero accesible para lectores de pantalla */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    .indicator {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .indicator-success {
+      background: var(--success);
+    }
+
+    .indicator-warning {
+      background: var(--warning);
+    }
+
+    .indicator-danger {
+      background: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip link para acceso directo al contenido principal -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <div class="container">
+    <header role="banner">
+      <h1>♿ Accesibilidad Web con ARIA</h1>
+      <p>Guía práctica y ejemplos funcionales de implementación</p>
+    </header>
+
+    <!-- Navegación accesible -->
+    <nav aria-label="Navegación principal" role="navigation">
+      <ul>
+        <li><a href="#estructura">Estructura</a></li>
+        <li><a href="#formularios">Formularios</a></li>
+        <li><a href="#modales">Modales</a></li>
+        <li><a href="#tabs">Pestañas</a></li>
+        <li><a href="#live">Live Regions</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ul>
+    </nav>
+
+    <!-- Breadcrumb accesible -->
+    <nav aria-label="Ruta">
+      <ol class="breadcrumb">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">HTML</a></li>
+        <li>Accesibilidad</li>
+      </ol>
+    </nav>
+
+    <main id="main-content" role="main">
+
+      <!-- SECCIÓN 1: ESTRUCTURA SEMÁNTICA Y ARIA BÁSICO -->
+      <section class="seccion" id="estructura">
+        <h2>🏗️ 1. Estructura Semántica y ARIA Básico</h2>
+
+        <div class="ejemplo">
+          <h4>¿Por qué es importante?</h4>
+          <p>Una estructura semántica correcta con ARIA permite que los lectores de pantalla comprendan el contenido y navegación.</p>
+        </div>
+
+        <div class="demo">
+          <h5>Ejemplo: Elemento con descripción accesible</h5>
+          <button 
+            type="button"
+            class="btn-primary"
+            aria-label="Guardar documento"
+            aria-describedby="save-help"
+            title="Ctrl+S">
+            💾 Guardar
+          </button>
+          <small id="save-help" class="form-help">
+            Atajo de teclado: Ctrl+S. Se guardará en la carpeta de documentos.
+          </small>
+        </div>
+
+        <pre><code>&lt;button type="button"
+        aria-label="Guardar documento"
+        aria-describedby="save-help"&gt;
+  💾 Guardar
+&lt;/button&gt;
+&lt;small id="save-help"&gt;
+  Se guardará en la carpeta de documentos
+&lt;/small&gt;</code></pre>
+
+        <!-- Regiones de punto de referencia (Landmarks) -->
+        <div style="margin-top: 30px;">
+          <h4>Landmarks ARIA (Puntos de referencia)</h4>
+          <pre><code>&lt;header role="banner"&gt;...&lt;/header&gt;
+&lt;nav role="navigation" aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;main role="main" id="main-content"&gt;...&lt;/main&gt;
+&lt;aside role="complementary"&gt;...&lt;/aside&gt;
+&lt;footer role="contentinfo"&gt;...&lt;/footer&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: FORMULARIOS ACCESIBLES -->
+      <section class="seccion" id="formularios">
+        <h2>📋 2. Formularios Accesibles</h2>
+
+        <div class="demo">
+          <h5>Formulario interactivo accesible</h5>
+
+          <form aria-label="Formulario de registro" onsubmit="validarFormulario(event)">
+            <!-- Campo de texto con label -->
+            <div class="form-group">
+              <label for="nombre">
+                Nombre completo
+                <span aria-label="requerido">*</span>
+              </label>
+              <input 
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                aria-required="true"
+                aria-describedby="nombre-help"
+                placeholder="Juan Pérez">
+              <small id="nombre-help" class="form-help">
+                Ingresa tu nombre completo como aparece en tu documento de identidad
+              </small>
+            </div>
+
+            <!-- Campo de email con validación -->
+            <div class="form-group">
+              <label for="email">
+                Correo electrónico
+                <span aria-label="requerido">*</span>
+              </label>
+              <input 
+                type="email"
+                id="email"
+                name="email"
+                required
+                aria-required="true"
+                aria-describedby="email-help email-error"
+                placeholder="tu@email.com">
+              <small id="email-help" class="form-help">
+                Usa un email válido que puedas verificar
+              </small>
+              <div id="email-error" role="alert" style="display: none;" class="error"></div>
+            </div>
+
+            <!-- Campo con rango -->
+            <div class="form-group">
+              <label for="edad">
+                Edad
+                <span aria-label="requerido">*</span>
+              </label>
+              <input 
+                type="number"
+                id="edad"
+                name="edad"
+                min="18"
+                max="120"
+                required
+                aria-required="true"
+                aria-describedby="edad-help"
+                placeholder="25">
+              <small id="edad-help" class="form-help">
+                Debes ser mayor de 18 años
+              </small>
+            </div>
+
+            <!-- Select accesible -->
+            <div class="form-group">
+              <label for="pais">
+                País
+                <span aria-label="requerido">*</span>
+              </label>
+              <select 
+                id="pais"
+                name="pais"
+                required
+                aria-required="true"
+                aria-describedby="pais-help">
+                <option value="">-- Selecciona un país --</option>
+                <option value="es">España</option>
+                <option value="mx">México</option>
+                <option value="ar">Argentina</option>
+                <option value="co">Colombia</option>
+              </select>
+              <small id="pais-help" class="form-help">
+                Selecciona el país donde vives actualmente
+              </small>
+            </div>
+
+            <!-- Checkboxes accesibles -->
+            <div class="form-group">
+              <fieldset>
+                <legend>Intereses (marca las que apliquen)</legend>
+                <div style="margin: 10px 0;">
+                  <input 
+                    type="checkbox" 
+                    id="interes1" 
+                    name="intereses" 
+                    value="web">
+                  <label for="interes1" style="display: inline; margin-left: 5px;">
+                    Desarrollo Web
+                  </label>
+                </div>
+                <div style="margin: 10px 0;">
+                  <input 
+                    type="checkbox" 
+                    id="interes2" 
+                    name="intereses" 
+                    value="movil">
+                  <label for="interes2" style="display: inline; margin-left: 5px;">
+                    Desarrollo Móvil
+                  </label>
+                </div>
+                <div style="margin: 10px 0;">
+                  <input 
+                    type="checkbox" 
+                    id="interes3" 
+                    name="intereses" 
+                    value="datos">
+                  <label for="interes3" style="display: inline; margin-left: 5px;">
+                    Ciencia de Datos
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Textarea accesible -->
+            <div class="form-group">
+              <label for="comentarios">
+                Comentarios adicionales
+              </label>
+              <textarea 
+                id="comentarios"
+                name="comentarios"
+                rows="4"
+                aria-describedby="comentarios-help"
+                placeholder="Cuéntanos más..."></textarea>
+              <small id="comentarios-help" class="form-help">
+                Máximo 500 caracteres
+              </small>
+            </div>
+
+            <!-- Botones accesibles -->
+            <div style="margin-top: 20px;">
+              <button type="submit" class="btn-primary">
+                ✓ Enviar Formulario
+              </button>
+              <button type="reset" class="btn-success" style="background: #95a5a6;">
+                ↺ Limpiar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <pre><code>&lt;form aria-label="Formulario de registro"&gt;
+  &lt;label for="email"&gt;
+    Correo electrónico
+    &lt;span aria-label="requerido"&gt;*&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;input 
+    type="email"
+    id="email"
+    aria-required="true"
+    aria-describedby="email-help"&gt;
+  &lt;small id="email-help"&gt;Ayuda del campo&lt;/small&gt;
+&lt;/form&gt;</code></pre>
+      </section>
+
+      <!-- SECCIÓN 3: DIÁLOGOS MODALES ACCESIBLES -->
+      <section class="seccion" id="modales">
+        <h2>🔲 3. Diálogos Modales Accesibles</h2>
+
+        <div class="demo">
+          <h5>Modal interactivo</h5>
+          <button 
+            type="button"
+            class="btn-primary"
+            onclick="abrirModal()"
+            aria-label="Abrir diálogo de confirmación">
+            Abrir Modal
+          </button>
+        </div>
+
+        <!-- Modal accesible -->
+        <div id="miModal" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 id="modal-title">¿Confirmar acción?</h2>
+              <button 
+                type="button"
+                class="close-modal"
+                onclick="cerrarModal()"
+                aria-label="Cerrar diálogo">
+                ✕
+              </button>
+            </div>
+            <p id="modal-desc">
+              Esta acción no se puede deshacer. ¿Estás seguro de que deseas continuar?
+            </p>
+            <div style="margin-top: 20px; text-align: right;">
+              <button 
+                type="button"
+                class="btn-success"
+                onclick="cerrarModal()">
+                Cancelar
+              </button>
+              <button 
+                type="button"
+                class="btn-danger"
+                onclick="confirmarAccion()">
+                Confirmar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <pre><code>&lt;div id="miModal" 
+     class="modal" 
+     role="dialog" 
+     aria-labelledby="modal-title"
+     aria-describedby="modal-desc"
+     aria-hidden="true"&gt;
+  &lt;div class="modal-content"&gt;
+    &lt;h2 id="modal-title"&gt;Título del Modal&lt;/h2&gt;
+    &lt;p id="modal-desc"&gt;Descripción...&lt;/p&gt;
+    &lt;button aria-label="Cerrar diálogo"&gt;✕&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+
+      <!-- SECCIÓN 4: PESTAÑAS ACCESIBLES -->
+      <section class="seccion" id="tabs">
+        <h2>📑 4. Pestañas (Tabs) Accesibles</h2>
+
+        <div class="demo">
+          <h5>Sistema de pestañas interactivo</h5>
+
+          <div class="tabs">
+            <div class="tab-buttons" role="tablist">
+              <button 
+                class="tab-button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-1"
+                id="tab-1"
+                onclick="cambiarTab(event, 1)">
+                📱 Introducción
+              </button>
+              <button 
+                class="tab-button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-2"
+                id="tab-2"
+                onclick="cambiarTab(event, 2)">
+                🎯 Beneficios
+              </button>
+              <button 
+                class="tab-button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-3"
+                id="tab-3"
+                onclick="cambiarTab(event, 3)">
+                ✅ Mejores Prácticas
+              </button>
+            </div>
+
+            <div id="panel-1" class="tab-panel" role="tabpanel" aria-labelledby="tab-1">
+              <h3>Introducción a ARIA</h3>
+              <p>ARIA (Accessible Rich Internet Applications) es un conjunto de atributos HTML que mejora la accesibilidad de aplicaciones web dinámicas para personas con discapacidades.</p>
+              <p>Los atributos ARIA proporcionan información adicional a los lectores de pantalla sobre el significado y propósito de los elementos.</p>
+            </div>
+
+            <div id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-2" aria-hidden="true">
+              <h3>Beneficios de ARIA</h3>
+              <ul>
+                <li>Mejora la experiencia para usuarios con discapacidades visuales</li>
+                <li>Incrementa el SEO de la página</li>
+                <li>Cumple requisitos legales de accesibilidad</li>
+                <li>Facilita la navegación por teclado</li>
+                <li>Mejora la compatibilidad con tecnologías asistivas</li>
+              </ul>
+            </div>
+
+            <div id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-3" aria-hidden="true">
+              <h3>Mejores Prácticas</h3>
+              <ol>
+                <li>Siempre usa etiquetas <code>&lt;label&gt;</code> en formularios</li>
+                <li>Proporciona aria-label para iconos sin texto</li>
+                <li>Usa aria-describedby para descripciones largas</li>
+                <li>Implementa navegación por teclado</li>
+                <li>Prueba con lectores de pantalla reales</li>
+                <li>Mantén un contraste de color adecuado</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <pre><code>&lt;div class="tabs"&gt;
+  &lt;div class="tab-buttons" role="tablist"&gt;
+    &lt;button role="tab" aria-selected="true" aria-controls="panel-1"&gt;
+      Tab 1
+    &lt;/button&gt;
+    &lt;button role="tab" aria-selected="false" aria-controls="panel-2"&gt;
+      Tab 2
+    &lt;/button&gt;
+  &lt;/div&gt;
+  
+  &lt;div id="panel-1" role="tabpanel" aria-labelledby="tab-1"&gt;
+    Contenido 1
+  &lt;/div&gt;
+  &lt;div id="panel-2" role="tabpanel" aria-labelledby="tab-2" aria-hidden="true"&gt;
+    Contenido 2
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+
+      <!-- SECCIÓN 5: LIVE REGIONS -->
+      <section class="seccion" id="live">
+        <h2>📢 5. Live Regions (Regiones Dinámicas)</h2>
+
+        <p>Las live regions permiten notificar a los usuarios de lectores de pantalla sobre cambios en el contenido sin necesidad de recarga de página.</p>
+
+        <div class="demo">
+          <h5>Contador con notificación en vivo</h5>
+
+          <div style="margin-bottom: 15px;">
+            <button 
+              type="button"
+              class="btn-primary"
+              onclick="incrementar()"
+              aria-label="Incrementar contador">
+              + Incrementar
+            </button>
+            <button 
+              type="button"
+              class="btn-danger"
+              onclick="decrementar()"
+              aria-label="Decrementar contador">
+              - Decrementar
+            </button>
+          </div>
+
+          <div 
+            id="contador-live"
+            class="aria-live-polite"
+            aria-live="polite"
+            aria-atomic="true"
+            role="status">
+            Contador: 0
+          </div>
+
+          <div 
+            id="alerta-live"
+            class="aria-live-assertive"
+            aria-live="assertive"
+            aria-atomic="true"
+            role="alert"
+            style="display: none;">
+            ⚠️ Límite alcanzado (máximo 10)
+          </div>
+        </div>
+
+        <pre><code>&lt;div 
+  aria-live="polite"
+  aria-atomic="true"
+  role="status"&gt;
+  Contenido que cambia dinámicamente
+&lt;/div&gt;
+
+&lt;div 
+  aria-live="assertive"
+  role="alert"&gt;
+  Alerta urgente
+&lt;/div&gt;</code></pre>
+
+        <h4>Tipos de Live Regions:</h4>
+        <ul>
+          <li><strong>aria-live="polite"</strong>: Espera a que termine la frase actual</li>
+          <li><strong>aria-live="assertive"</strong>: Interrumpe y anuncia inmediatamente</li>
+          <li><strong>aria-atomic="true"</strong>: Lee toda la región, no solo los cambios</li>
+          <li><strong>role="alert"</strong>: Para alertas urgentes (implica aria-live="assertive")</li>
+          <li><strong>role="status"</strong>: Para cambios de estado (implica aria-live="polite")</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 6: CHECKLIST ACCESIBLE -->
+      <section class="seccion" id="checklist">
+        <h2>✓ 6. Checklist de Accesibilidad</h2>
+
+        <div class="demo">
+          <h5>Marcas las mejores prácticas que implementas</h5>
+
+          <ul class="checklist" aria-label="Checklist de accesibilidad">
+            <li>
+              <input type="checkbox" id="check1">
+              <label for="check1" style="display: inline; margin-left: 5px;">
+                Uso de etiquetas semánticas HTML5 correctamente
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="check2">
+              <label for="check2" style="display: inline; margin-left: 5px;">
+                Todos los campos de formulario tienen labels asociados
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="check3">
+              <label for="check3" style="display: inline; margin-left: 5px;">
+                Los botones tienen aria-label cuando no tienen texto visible
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="check4">
+              <label for="check4" style="display: inline; margin-left: 5px;">
+                Navegación completa por teclado (Tab, Enter, Esc)
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="check5">
+              <label for="check5" style="display: inline; margin-left: 5px;">
+                Contraste de color mínimo 4.5:1 para texto normal
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="check6">
+              <label for="check6" style="display: inline; margin-left: 5px;">
+                Imágenes con atributo alt descriptivo
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="check7">
+              <label for="check7" style="display: inline; margin-left: 5px;">
+                Skip links para saltar navegación
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="check8">
+              <label for="check8" style="display: inline; margin-left: 5px;">
+                Testeo con lector de pantalla (NVDA, JAWS, VoiceOver)
+              </label>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7: PATRONES AVANZADOS -->
+      <section class="seccion">
+        <h2>🚀 7. Patrones ARIA Avanzados</h2>
+
+        <h4>Tooltip accesible</h4>
+        <pre><code>&lt;button aria-describedby="tooltip-id"&gt;
+  Información
+&lt;/button&gt;
+&lt;div id="tooltip-id" role="tooltip"&gt;
+  Texto del tooltip
+&lt;/div&gt;</code></pre>
+
+        <h4>Menu desplegable accesible</h4>
+        <pre><code>&lt;button aria-haspopup="menu" aria-expanded="false"&gt;
+  Menú
+&lt;/button&gt;
+&lt;ul role="menu"&gt;
+  &lt;li role="menuitem"&gt;&lt;a href="#"&gt;Opción 1&lt;/a&gt;&lt;/li&gt;
+  &lt;li role="menuitem"&gt;&lt;a href="#"&gt;Opción 2&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+        <h4>Barra de progreso accesible</h4>
+        <pre><code>&lt;div 
+  role="progressbar"
+  aria-valuenow="65"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-label="Progreso de carga"&gt;
+  65%
+&lt;/div&gt;</code></pre>
+
+        <h4>Búsqueda con resultados vivos</h4>
+        <pre><code>&lt;form role="search"&gt;
+  &lt;input type="search" aria-controls="search-results"&gt;
+  &lt;ul id="search-results" aria-live="polite" aria-label="Resultados"&gt;
+    &lt;!-- Los resultados se actualizan dinámicamente --&gt;
+  &lt;/ul&gt;
+&lt;/form&gt;</code></pre>
+      </section>
+
+      <!-- SECCIÓN 8: RECURSOS Y HERRAMIENTAS -->
+      <section class="seccion">
+        <h2>🛠️ 8. Recursos y Herramientas</h2>
+
+        <h4>Herramientas de prueba:</h4>
+        <ul>
+          <li><strong>axe DevTools</strong> - Extensión para Chrome que detecta problemas de accesibilidad</li>
+          <li><strong>WAVE</strong> - Evaluador de accesibilidad web</li>
+          <li><strong>Lighthouse</strong> - Auditoría integrada en Chrome DevTools</li>
+          <li><strong>NVDA</strong> - Lector de pantalla gratuito para Windows</li>
+          <li><strong>VoiceOver</strong> - Lector de pantalla nativo en macOS/iOS</li>
+        </ul>
+
+        <h4>Estándares:</h4>
+        <ul>
+          <li><strong>WCAG 2.1</strong> - Web Content Accessibility Guidelines (nivel AA recomendado)</li>
+          <li><strong>ARIA 1.2</strong> - Especificación completa de atributos ARIA</li>
+          <li><strong>ADA</strong> - Ley americana de derechos de personas con discapacidades</li>
+        </ul>
+      </section>
+
+      <!-- ALERTA DE CONCLUSIÓN -->
+      <div class="alert alert-success" role="complementary">
+        <span class="indicator indicator-success"></span>
+        <strong>✓ Conclusión:</strong> La accesibilidad no es un lujo, es un derecho. Implementar ARIA y buenas prácticas de accesibilidad beneficia a TODOS los usuarios, no solo a aquellos con discapacidades.
+      </div>
+
+    </main>
+
+    <footer role="contentinfo">
+      <p>&copy; 2026 Carrera Desarrollador Web. Todos los derechos reservados.</p>
+      <p>
+        <a href="#" aria-label="Ir a política de privacidad">Privacidad</a> | 
+        <a href="#" aria-label="Ir a términos de servicio">Términos</a> | 
+        <a href="#" aria-label="Ir a contacto">Contacto</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // CONTADORES Y VARIABLES
+    let contador = 0;
+
+    // MANEJO DE MODAL
+    function abrirModal() {
+      const modal = document.getElementById('miModal');
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      // Enfoca el botón de cierre
+      document.querySelector('.close-modal').focus();
+    }
+
+    function cerrarModal() {
+      const modal = document.getElementById('miModal');
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function confirmarAccion() {
+      const modal = document.getElementById('miModal');
+      const alerta = document.createElement('div');
+      alerta.className = 'alert alert-success';
+      alerta.setAttribute('role', 'alert');
+      alerta.innerHTML = '<strong>✓ Acción confirmada correctamente</strong>';
+      
+      document.querySelector('main').insertBefore(alerta, document.querySelector('main').firstChild);
+      
+      setTimeout(() => {
+        alerta.remove();
+      }, 3000);
+      
+      cerrarModal();
+    }
+
+    // Cerrar modal al hacer clic fuera
+    window.onclick = function(event) {
+      const modal = document.getElementById('miModal');
+      if (event.target === modal) {
+        cerrarModal();
+      }
+    }
+
+    // MANEJO DE PESTAÑAS
+    function cambiarTab(event, numeroTab) {
+      // Ocultar todos los paneles
+      const paneles = document.querySelectorAll('.tab-panel');
+      paneles.forEach(panel => {
+        panel.setAttribute('aria-hidden', 'true');
+      });
+
+      // Desseleccionar todos los botones
+      const botones = document.querySelectorAll('.tab-button');
+      botones.forEach(btn => {
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      // Mostrar panel activo
+      document.getElementById('panel-' + numeroTab).setAttribute('aria-hidden', 'false');
+
+      // Seleccionar botón activo
+      event.target.setAttribute('aria-selected', 'true');
+    }
+
+    // MANEJO DE CONTADOR
+    function incrementar() {
+      if (contador < 10) {
+        contador++;
+        actualizarContador();
+      } else {
+        mostrarAlertaLimite();
+      }
+    }
+
+    function decrementar() {
+      if (contador > 0) {
+        contador--;
+        actualizarContador();
+      }
+    }
+
+    function actualizarContador() {
+      const elemento = document.getElementById('contador-live');
+      elemento.textContent = 'Contador: ' + contador;
+    }
+
+    function mostrarAlertaLimite() {
+      const alerta = document.getElementById('alerta-live');
+      alerta.style.display = 'block';
+      setTimeout(() => {
+        alerta.style.display = 'none';
+      }, 2000);
+    }
+
+    // VALIDACIÓN DE FORMULARIO
+    function validarFormulario(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const emailError = document.getElementById('email-error');
+      
+      // Validar email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      
+      if (!emailRegex.test(email)) {
+        emailError.textContent = 'Por favor, ingresa un email válido';
+        emailError.style.display = 'block';
+        emailError.setAttribute('role', 'alert');
+        return false;
+      }
+      
+      emailError.style.display = 'none';
+      
+      // Si todo es válido
+      const alerta = document.createElement('div');
+      alerta.className = 'alert alert-success';
+      alerta.setAttribute('role', 'alert');
+      alerta.innerHTML = '<strong>✓ Formulario enviado correctamente</strong>';
+      
+      document.querySelector('main').insertBefore(alerta, document.querySelector('main').firstChild);
+      
+      // Limpiar formulario
+      event.target.reset();
+      
+      setTimeout(() => {
+        alerta.remove();
+      }, 3000);
+      
+      return false;
+    }
+
+    // NAVEGACIÓN POR TECLADO
+    document.addEventListener('keydown', function(event) {
+      // ESC para cerrar modal
+      if (event.key === 'Escape') {
+        const modal = document.getElementById('miModal');
+        if (modal.classList.contains('active')) {
+          cerrarModal();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

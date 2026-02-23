@@ -1,0 +1,135 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    text-decoration: none;
+}
+#general{
+    width: 1200px;
+    margin: 0px auto;/*significa que el margen izquierdo y derecho son 0px y el auto lo centra horizontalmente*/
+    text-decoration: none;
+    border:1px solid black;
+
+}
+#header{
+    width: 100%;
+    height: 100px;
+    background: blue;
+    text-align: center; 
+    line-height: 90px;
+}
+#menu{
+    background: lightgrey;
+}
+#menu ul li{
+    /*display: inline-block; me pone todos los elementos uno al lado del otro*/
+    display: block;/*Estamos dadole un concepto de caja ,disposicion flotante de los elementos, se ponen todos los elementos en linea a la izquierda, tanto los de menu ul li como los que vienen por debajo que se colocan a la izquierda*/
+    float: left;/*con float le decimos que los elementos se coloquen uno al lado del otro*/
+    border-right: 1px solid black;
+
+}
+#menu ul li a {
+    display: block;
+    padding: 15px;
+    color: rgb(16, 14, 14);
+   
+}
+#menu ul li:hover {
+    background: darkgrey;
+    cursor: pointer;
+}
+#menu ul li:hover a {
+    color: white;
+}
+.clearfix{
+    float: none;
+    clear: both;
+}
+#contenido{
+    width: 69%;
+    float: left;
+}
+#lateral{
+    float: left;
+    width: 30%;
+    border: 1px solid red;
+    min-height: 500px;
+    max-height: 650px;
+    text-align: center;
+    overflow: hidden;
+    overflow: scroll;
+    overflow-y: scroll;
+    /*text-align: justify;
+    text-indent: 15px;
+    word-spacing: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: line-through;
+    text-decoration: underline;*/
+}
+#contenido h1{
+    text-align: center;
+    border-bottom: 1px solid black;
+    padding: 15px;
+    color: #444;
+    text-shadow: 1px 5px 2px grey;
+}
+#contenido .caja{
+    width: 40%;
+    height: 250px;
+    background-color: #ccc;
+    border: 1px solid #ccc;
+    color: white;
+    float: left;/*lo que hace es poner las cajas una al lado de otra hacia la izquierda*/
+    margin: 20px;
+    text-align: center;
+    line-height: 200px;
+    color: black;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 5px grey;
+    border-radius: 30px;
+    border-radius: 30px 0px 30px 0px;
+    border-radius: 999px;/*lo que hace es redondear las esquinas del elemento*/
+
+}
+.sombra-interior{
+    box-shadow: 5px 5px 5px grey inset !important;
+}
+#footer{
+    width: 100%;
+    height: 55px;
+   line-height: 55px;
+   background: #ccc;
+   text-align: center;
+   color: #444;
+   border-top: 1px solid black;
+}
+.libre {
+    position: absolute;/*significa que el elemento se posiciona absolutamente dentro de su contenedor más cercano*/
+    top: 300px;
+    left: 50%;
+    border: 1px solid black;
+    background-color: red;
+    color: white;
+    width: 50px;
+    height: 50px;
+    font-size: 13px;
+}
+.libre1{
+    z-index: 1;/*significa que el elemento se posiciona por encima de otros elementos con un z-index menor*/
+}
+.libre2{
+    background-color: green;
+    top: 280px;
+    z-index: 2;/*coloca la caja por encima de otra si la esta cubriendo*/
+}
+.fija{
+    position: fixed;
+    top: 50%;
+    left: 0%;
+    border: 1px solid black;
+    background-color: blue;
+    color: white;
+    height: 50px;
+    width: 50px;
+    font-size: 13px;
+}

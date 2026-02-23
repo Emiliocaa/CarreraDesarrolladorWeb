@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía práctica de localStorage y sessionStorage">
+  <meta name="theme-color" content="#2c3e50">
+  <title>022 - Web Storage API (localStorage y sessionStorage)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2c3e50;
+      --accent: #3498db;
+      --success: #27ae60;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    header p {
+      margin: 10px 0 0 0;
+      opacity: 0.95;
+      font-size: 1.1em;
+    }
+
+    main {
+      padding: 40px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 2px solid #ddd;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      color: #666;
+      transition: all 0.3s;
+    }
+
+    .tab-btn:hover {
+      color: var(--accent);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .section {
+      margin-bottom: 40px;
+      padding: 30px;
+      background: #f8f9fa;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+
+    .section h2 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+
+    .section h3 {
+      color: var(--accent);
+      margin-top: 20px;
+    }
+
+    .code-block {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 1em;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #229954;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background: #d68910;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.85em;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      margin: 15px 0;
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border-color: var(--accent);
+    }
+
+    .card-header {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-content {
+      color: #666;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    .list li {
+      padding: 15px;
+      background: white;
+      border-left: 4px solid var(--accent);
+      margin-bottom: 10px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .badge-warning {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .badge-danger {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .badge-info {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      color: #666;
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+
+    .alert {
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      border-color: var(--success);
+      color: #155724;
+    }
+
+    .alert-warning {
+      background: #fff3cd;
+      border-color: var(--warning);
+      color: #856404;
+    }
+
+    .alert-danger {
+      background: #f8d7da;
+      border-color: var(--danger);
+      color: #721c24;
+    }
+
+    .alert-info {
+      background: #d1ecf1;
+      border-color: var(--accent);
+      color: #0c5460;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .comparison-table th {
+      background: var(--primary);
+      color: white;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .comparison-table td {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .comparison-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 20px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .info-box {
+      background: #e8f4f8;
+      border-left: 4px solid var(--accent);
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+    }
+
+    .info-box strong {
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.8em;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .tabs {
+        flex-direction: column;
+      }
+
+      .input-group {
+        flex-direction: column;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="number"],
+      select,
+      textarea {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💾 Web Storage API</h1>
+      <p>localStorage y sessionStorage - Guía práctica y completa</p>
+    </header>
+
+    <main>
+      <!-- TABS DE NAVEGACIÓN -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="abrirTab(event, 'intro')">📚 Introducción</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'gestor-tareas')">✓ Gestor de Tareas</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'usuario')">👤 Preferencias</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'carrito')">🛒 Carrito</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'estadisticas')">📊 Estadísticas</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'ejemplos')">💻 Ejemplos</button>
+      </div>
+
+      <!-- TAB 1: INTRODUCCIÓN -->
+      <div id="intro" class="tab-content active">
+        <div class="section">
+          <h2>¿Qué es Web Storage?</h2>
+          <p>Web Storage permite almacenar datos en el navegador del cliente sin enviar información al servidor en cada solicitud. Existen dos tipos principales:</p>
+
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>localStorage</th>
+                <th>sessionStorage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Duración</strong></td>
+                <td>Permanente (hasta borrar manualmente)</td>
+                <td>Durante la sesión (se borra al cerrar pestaña)</td>
+              </tr>
+              <tr>
+                <td><strong>Alcance</strong></td>
+                <td>Toda la aplicación</td>
+                <td>Solo la pestaña actual</td>
+              </tr>
+              <tr>
+                <td><strong>Capacidad</strong></td>
+                <td>~5-10 MB por dominio</td>
+                <td>~5-10 MB por dominio</td>
+              </tr>
+              <tr>
+                <td><strong>Tipos de datos</strong></td>
+                <td>Solo strings (usar JSON)</td>
+                <td>Solo strings (usar JSON)</td>
+              </tr>
+              <tr>
+                <td><strong>Casos de uso</strong></td>
+                <td>Preferencias, temas, historial</td>
+                <td>Datos temporales, carrito sesión</td>
+              </tr>
+              <tr>
+                <td><strong>Accesible por</strong></td>
+                <td>Todas las pestañas del mismo dominio</td>
+                <td>Solo la pestaña actual</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Métodos principales:</h3>
+          <div class="code-block">
+// GUARDAR
+localStorage.setItem('clave', 'valor');
+sessionStorage.setItem('clave', 'valor');
+
+// OBTENER
+const valor = localStorage.getItem('clave');
+const valor2 = sessionStorage.getItem('clave');
+
+// ELIMINAR UNA CLAVE
+localStorage.removeItem('clave');
+sessionStorage.removeItem('clave');
+
+// LIMPIAR TODO
+localStorage.clear();
+sessionStorage.clear();
+
+// OBTENER NÚMERO DE ITEMS
+localStorage.length
+sessionStorage.length
+
+// OBTENER CLAVE POR ÍNDICE
+localStorage.key(0)
+sessionStorage.key(0)</div>
+
+          <h3>Con JSON para objetos:</h3>
+          <div class="code-block">
+// GUARDAR OBJETO
+const usuario = { nombre: 'Juan', edad: 30 };
+localStorage.setItem('usuario', JSON.stringify(usuario));
+
+// OBTENER Y PARSEAR
+const usuarioGuardado = JSON.parse(localStorage.getItem('usuario'));
+console.log(usuarioGuardado.nombre); // "Juan"</div>
+
+          <div class="alert alert-info">
+            <strong>💡 Importante:</strong> Web Storage solo almacena strings. Para objetos complejos, usa JSON.stringify() al guardar y JSON.parse() al recuperar.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: GESTOR DE TAREAS -->
+      <div id="gestor-tareas" class="tab-content">
+        <div class="section">
+          <h2>✓ Gestor de Tareas con localStorage</h2>
+          <p>Aplicación de tareas que persiste en localStorage. Tus tareas se guardan automáticamente.</p>
+
+          <div class="input-group">
+            <input 
+              type="text" 
+              id="nuevaTarea"
+              placeholder="Escribe una nueva tarea..."
+              onkeypress="if(event.key==='Enter') agregarTarea()">
+            <button class="btn-primary" onclick="agregarTarea()">➕ Agregar</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <div class="stat-number" id="total-tareas">0</div>
+              <div class="stat-label">Total de tareas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="tareas-completadas">0</div>
+              <div class="stat-label">Completadas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="tareas-pendientes">0</div>
+              <div class="stat-label">Pendientes</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="porcentaje-avance">0%</div>
+              <div class="stat-label">Porcentaje</div>
+            </div>
+          </div>
+
+          <div id="lista-tareas-container">
+            <ul id="lista-tareas" class="list"></ul>
+          </div>
+
+          <button class="btn-danger btn-small" onclick="limpiarTareas()">🗑️ Eliminar todas</button>
+
+          <div class="code-block" style="margin-top: 30px;">
+// GUARDAR TAREA
+function guardarTareas() {
+  localStorage.setItem('tareas', JSON.stringify(tareas));
+}
+
+// CARGAR TAREAS
+function cargarTareas() {
+  const tareasGuardadas = localStorage.getItem('tareas');
+  return tareasGuardadas ? JSON.parse(tareasGuardadas) : [];
+}</div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PREFERENCIAS DE USUARIO -->
+      <div id="usuario" class="tab-content">
+        <div class="section">
+          <h2>👤 Preferencias de Usuario</h2>
+          <p>Guarda tus preferencias y serán recuperadas cuando vuelvas a visitar la página.</p>
+
+          <div class="card">
+            <h3>Configuración personal</h3>
+
+            <div class="input-group">
+              <input 
+                type="text" 
+                id="nombre-usuario"
+                placeholder="Tu nombre"
+                onchange="guardarPreferencias()">
+            </div>
+
+            <div class="input-group">
+              <input 
+                type="email" 
+                id="email-usuario"
+                placeholder="Tu email"
+                onchange="guardarPreferencias()">
+            </div>
+
+            <div class="input-group">
+              <label>
+                <input 
+                  type="checkbox" 
+                  id="notificaciones"
+                  onchange="guardarPreferencias()">
+                Recibir notificaciones
+              </label>
+            </div>
+
+            <div class="input-group">
+              <label>
+                <input 
+                  type="checkbox" 
+                  id="tema-oscuro"
+                  onchange="guardarPreferencias()">
+                Modo oscuro
+              </label>
+            </div>
+
+            <div class="input-group">
+              <select id="idioma" onchange="guardarPreferencias()">
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <select id="zona-horaria" onchange="guardarPreferencias()">
+                <option value="UTC">UTC</option>
+                <option value="EST">EST (UTC-5)</option>
+                <option value="CST">CST (UTC-6)</option>
+                <option value="MST">MST (UTC-7)</option>
+                <option value="PST">PST (UTC-8)</option>
+              </select>
+            </div>
+
+            <button class="btn-success" onclick="mostrarPreferencias()">👁️ Ver preferencias guardadas</button>
+            <button class="btn-danger" onclick="resetearPreferencias()">↺ Restaurar por defecto</button>
+          </div>
+
+          <div id="preferencias-guardadas" style="display: none; margin-top: 20px;">
+            <div class="alert alert-success">
+              <strong>Tus preferencias guardadas:</strong>
+              <pre id="texto-preferencias"></pre>
+            </div>
+          </div>
+
+          <div class="code-block" style="margin-top: 30px;">
+// GUARDAR PREFERENCIAS
+function guardarPreferencias() {
+  const preferencias = {
+    nombre: document.getElementById('nombre-usuario').value,
+    email: document.getElementById('email-usuario').value,
+    notificaciones: document.getElementById('notificaciones').checked,
+    temaDark: document.getElementById('tema-oscuro').checked,
+    idioma: document.getElementById('idioma').value,
+    zonaHoraria: document.getElementById('zona-horaria').value,
+    fechaGuardado: new Date().toLocaleString()
+  };
+  localStorage.setItem('preferenciasUsuario', JSON.stringify(preferencias));
+}</div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CARRITO DE COMPRAS -->
+      <div id="carrito" class="tab-content">
+        <div class="section">
+          <h2>🛒 Carrito de Compras con sessionStorage</h2>
+          <p>Usa sessionStorage para un carrito temporal que se reinicia al cerrar la pestaña.</p>
+
+          <div class="card">
+            <h3>Agregar productos</h3>
+
+            <div class="input-group">
+              <input 
+                type="text" 
+                id="nombre-producto"
+                placeholder="Nombre del producto">
+              <input 
+                type="number" 
+                id="precio-producto"
+                placeholder="Precio"
+                min="0"
+                step="0.01">
+              <input 
+                type="number" 
+                id="cantidad-producto"
+                placeholder="Cantidad"
+                min="1"
+                value="1">
+              <button class="btn-primary" onclick="agregarProducto()">➕ Agregar</button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <div class="stat-number" id="cantidad-items">0</div>
+              <div class="stat-label">Artículos</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="precio-total">$0.00</div>
+              <div class="stat-label">Total</div>
+            </div>
+          </div>
+
+          <div id="carrito-container">
+            <ul id="carrito-items" class="list"></ul>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button class="btn-success" onclick="procesarCompra()">✓ Procesar compra</button>
+            <button class="btn-danger" onclick="vaciarCarrito()">🗑️ Vaciar carrito</button>
+          </div>
+
+          <div id="resumen-compra" style="display: none; margin-top: 20px;">
+            <div class="alert alert-success">
+              <strong>✓ Compra procesada correctamente</strong>
+              <p id="resumen-texto"></p>
+            </div>
+          </div>
+
+          <div class="code-block" style="margin-top: 30px;">
+// GUARDAR EN CARRITO CON sessionStorage
+function guardarCarrito() {
+  sessionStorage.setItem('carrito', JSON.stringify(carrito));
+}
+
+// EL CARRITO SE REINICIA AL CERRAR LA PESTAÑA
+// sessionStorage se limpia automáticamente al cerrar</div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ESTADÍSTICAS -->
+      <div id="estadisticas" class="tab-content">
+        <div class="section">
+          <h2>📊 Estadísticas de Uso</h2>
+          <p>Seguimiento de tu actividad en localStorage.</p>
+
+          <div class="grid">
+            <div class="stat-box">
+              <div class="stat-number" id="visitas-totales">0</div>
+              <div class="stat-label">Visitas totales</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="ultima-visita">-</div>
+              <div class="stat-label">Última visita</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="tiempo-sesion">0s</div>
+              <div class="stat-label">Tiempo en sesión</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="tamanio-storage">0 KB</div>
+              <div class="stat-label">Datos guardados</div>
+            </div>
+          </div>
+
+          <h3>Detalles de localStorage</h3>
+          <div class="card">
+            <div id="detalles-storage">
+              <p>Información de almacenamiento...</p>
+            </div>
+          </div>
+
+          <h3>Historial de búsquedas</h3>
+          <div class="input-group">
+            <input 
+              type="text" 
+              id="busqueda"
+              placeholder="Realiza una búsqueda..."
+              onkeypress="if(event.key==='Enter') registrarBusqueda()">
+            <button class="btn-primary" onclick="registrarBusqueda()">🔍 Buscar</button>
+          </div>
+
+          <ul id="historial-busquedas" class="list"></ul>
+
+          <button class="btn-danger" onclick="limpiarHistorial()">🗑️ Limpiar historial</button>
+
+          <div class="code-block" style="margin-top: 30px;">
+// CONTAR VISITAS
+function contarVisita() {
+  let visitas = parseInt(localStorage.getItem('visitas')) || 0;
+  visitas++;
+  localStorage.setItem('visitas', visitas);
+  localStorage.setItem('ultimaVisita', new Date().toLocaleString());
+}</div>
+        </div>
+      </div>
+
+      <!-- TAB 6: EJEMPLOS DE CÓDIGO -->
+      <div id="ejemplos" class="tab-content">
+        <div class="section">
+          <h2>💻 Ejemplos de Código</h2>
+
+          <h3>1. Guardar y recuperar un string</h3>
+          <div class="code-block">
+// Guardar
+localStorage.setItem('miMensaje', 'Hola Mundo');
+
+// Obtener
+const mensaje = localStorage.getItem('miMensaje');
+console.log(mensaje); // "Hola Mundo"</div>
+
+          <h3>2. Guardar y recuperar objetos JSON</h3>
+          <div class="code-block">
+// Crear objeto
+const usuario = {
+  nombre: 'Juan',
+  edad: 30,
+  email: 'juan@example.com',
+  premiumizado: true
+};
+
+// Guardar como JSON
+localStorage.setItem('usuario', JSON.stringify(usuario));
+
+// Recuperar y parsear
+const usuarioRecuperado = JSON.parse(localStorage.getItem('usuario'));
+console.log(usuarioRecuperado.nombre); // "Juan"</div>
+
+          <h3>3. Guardar arrays</h3>
+          <div class="code-block">
+// Array de compras
+const compras = [
+  { producto: 'Laptop', precio: 1200 },
+  { producto: 'Mouse', precio: 25 },
+  { producto: 'Teclado', precio: 80 }
+];
+
+// Guardar
+localStorage.setItem('misCompras', JSON.stringify(compras));
+
+// Recuperar
+const comprasGuardadas = JSON.parse(localStorage.getItem('misCompras'));
+comprasGuardadas.forEach(item => {
+  console.log(`${item.producto}: $${item.precio}`);
+});</div>
+
+          <h3>4. Actualizar valores existentes</h3>
+          <div class="code-block">
+// Obtener valor actual
+let contador = parseInt(localStorage.getItem('contador')) || 0;
+
+// Modificar
+contador++;
+
+// Guardar de nuevo
+localStorage.setItem('contador', contador);</div>
+
+          <h3>5. Verificar si existe una clave</h3>
+          <div class="code-block">
+// Método 1: Verificar con getItem
+if (localStorage.getItem('usuario') !== null) {
+  console.log('El usuario existe');
+}
+
+// Método 2: Usar hasOwnProperty
+if ('usuario' in localStorage) {
+  console.log('El usuario existe');
+}</div>
+
+          <h3>6. Escuchar cambios en localStorage</h3>
+          <div class="code-block">
+// Se activa cuando localStorage cambia en OTRA pestaña
+window.addEventListener('storage', (event) => {
+  if (event.key === 'tema') {
+    console.log('El tema cambió de:', event.oldValue, 'a:', event.newValue);
+    aplicarTema(event.newValue);
+  }
+});</div>
+
+          <h3>7. Sincronizar entre pestañas</h3>
+          <div class="code-block">
+// En cualquier pestaña, guardar el tema
+function cambiarTema(nuevoTema) {
+  localStorage.setItem('tema', nuevoTema);
+  aplicarTema(nuevoTema);
+}
+
+// En todas las pestañas, escuchar cambios
+window.addEventListener('storage', (event) => {
+  if (event.key === 'tema' && event.newValue) {
+    aplicarTema(event.newValue);
+  }
+});</div>
+
+          <h3>8. Limpiar y eliminar datos</h3>
+          <div class="code-block">
+// Eliminar una clave específica
+localStorage.removeItem('usuario');
+
+// Limpiar TODO localStorage
+localStorage.clear();
+
+// Limpiar sessionStorage
+sessionStorage.clear();</div>
+
+          <h3>9. Iterar sobre todas las claves</h3>
+          <div class="code-block">
+// Recorrer todo localStorage
+for (let i = 0; i < localStorage.length; i++) {
+  const clave = localStorage.key(i);
+  const valor = localStorage.getItem(clave);
+  console.log(`${clave}: ${valor}`);
+}</div>
+
+          <h3>10. Manejo de errores</h3>
+          <div class="code-block">
+function guardarDatos(clave, valor) {
+  try {
+    localStorage.setItem(clave, JSON.stringify(valor));
+    console.log('Datos guardados correctamente');
+  } catch (error) {
+    if (error.name === 'QuotaExceededError') {
+      console.error('Storage lleno, no hay más espacio');
+    } else {
+      console.error('Error al guardar:', error);
+    }
+  }
+}</div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Carrera Desarrollador Web - Web Storage API</p>
+      <p>Abre las DevTools (F12) y ve el contenido de Storage → localStorage / sessionStorage</p>
+    </footer>
+  </div>
+
+  <script>
+    // ========== VARIABLES GLOBALES ==========
+    let tareas = [];
+    let carrito = [];
+    let tiempoInicio = Date.now();
+
+    // ========== CARGA INICIAL ==========
+    window.addEventListener('DOMContentLoaded', function() {
+      cargarTareas();
+      actualizarEstadisticasTareas();
+      cargarPreferenciasUsuario();
+      cargarCarrito();
+      actualizarCarrito();
+      registrarVisita();
+      actualizarEstadisticas();
+      actualizarHistorial();
+      actualizarTiempoSesion();
+      setInterval(actualizarTiempoSesion, 1000);
+    });
+
+    // ========== FUNCIONALIDAD DE TABS ==========
+    function abrirTab(evt, tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabName).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // ========== GESTOR DE TAREAS ==========
+    function cargarTareas() {
+      const tareasGuardadas = localStorage.getItem('tareas');
+      tareas = tareasGuardadas ? JSON.parse(tareasGuardadas) : [];
+    }
+
+    function guardarTareas() {
+      localStorage.setItem('tareas', JSON.stringify(tareas));
+    }
+
+    function agregarTarea() {
+      const input = document.getElementById('nuevaTarea');
+      const texto = input.value.trim();
+
+      if (texto === '') {
+        alert('Por favor escribe una tarea');
+        return;
+      }
+
+      const tarea = {
+        id: Date.now(),
+        texto: texto,
+        completada: false,
+        fechaCreacion: new Date().toLocaleString()
+      };
+
+      tareas.push(tarea);
+      guardarTareas();
+      input.value = '';
+      actualizarEstadisticasTareas();
+      mostrarTareas();
+    }
+
+    function toggleTarea(id) {
+      tareas = tareas.map(t => 
+        t.id === id ? { ...t, completada: !t.completada } : t
+      );
+      guardarTareas();
+      actualizarEstadisticasTareas();
+      mostrarTareas();
+    }
+
+    function eliminarTarea(id) {
+      tareas = tareas.filter(t => t.id !== id);
+      guardarTareas();
+      actualizarEstadisticasTareas();
+      mostrarTareas();
+    }
+
+    function mostrarTareas() {
+      const lista = document.getElementById('lista-tareas');
+      lista.innerHTML = '';
+
+      if (tareas.length === 0) {
+        lista.innerHTML = '<li style="border-left: none; background: #f8f9fa;"><em>No hay tareas. ¡Agrega una nueva!</em></li>';
+        return;
+      }
+
+      tareas.forEach(tarea => {
+        const li = document.createElement('li');
+        li.style.textDecoration = tarea.completada ? 'line-through' : 'none';
+        li.style.opacity = tarea.completada ? '0.6' : '1';
+        li.innerHTML = `
+          <div>
+            <strong>${tarea.completada ? '✓' : '○'} ${tarea.texto}</strong>
+            <br>
+            <small style="color: #999;">${tarea.fechaCreacion}</small>
+          </div>
+          <div class="list-actions">
+            <button class="btn-primary btn-small" onclick="toggleTarea(${tarea.id})">
+              ${tarea.completada ? 'Deshacer' : 'Completar'}
+            </button>
+            <button class="btn-danger btn-small" onclick="eliminarTarea(${tarea.id})">
+              🗑️ Borrar
+            </button>
+          </div>
+        `;
+        lista.appendChild(li);
+      });
+    }
+
+    function actualizarEstadisticasTareas() {
+      const total = tareas.length;
+      const completadas = tareas.filter(t => t.completada).length;
+      const pendientes = total - completadas;
+      const porcentaje = total === 0 ? 0 : Math.round((completadas / total) * 100);
+
+      document.getElementById('total-tareas').textContent = total;
+      document.getElementById('tareas-completadas').textContent = completadas;
+      document.getElementById('tareas-pendientes').textContent = pendientes;
+      document.getElementById('porcentaje-avance').textContent = porcentaje + '%';
+
+      mostrarTareas();
+    }
+
+    function limpiarTareas() {
+      if (confirm('¿Estás seguro de que deseas eliminar TODAS las tareas?')) {
+        tareas = [];
+        guardarTareas();
+        actualizarEstadisticasTareas();
+      }
+    }
+
+    // ========== PREFERENCIAS DE USUARIO ==========
+    function cargarPreferenciasUsuario() {
+      const prefs = localStorage.getItem('preferenciasUsuario');
+      if (prefs) {
+        const preferencias = JSON.parse(prefs);
+        document.getElementById('nombre-usuario').value = preferencias.nombre || '';
+        document.getElementById('email-usuario').value = preferencias.email || '';
+        document.getElementById('notificaciones').checked = preferencias.notificaciones || false;
+        document.getElementById('tema-oscuro').checked = preferencias.temaDark || false;
+        document.getElementById('idioma').value = preferencias.idioma || 'es';
+        document.getElementById('zona-horaria').value = preferencias.zonaHoraria || 'UTC';
+      }
+    }
+
+    function guardarPreferencias() {
+      const preferencias = {
+        nombre: document.getElementById('nombre-usuario').value,
+        email: document.getElementById('email-usuario').value,
+        notificaciones: document.getElementById('notificaciones').checked,
+        temaDark: document.getElementById('tema-oscuro').checked,
+        idioma: document.getElementById('idioma').value,
+        zonaHoraria: document.getElementById('zona-horaria').value,
+        fechaGuardado: new Date().toLocaleString()
+      };
+      localStorage.setItem('preferenciasUsuario', JSON.stringify(preferencias));
+    }
+
+    function mostrarPreferencias() {
+      const prefs = localStorage.getItem('preferenciasUsuario');
+      const div = document.getElementById('preferencias-guardadas');
+      const texto = document.getElementById('texto-preferencias');
+
+      if (prefs) {
+        const preferencias = JSON.parse(prefs);
+        texto.textContent = JSON.stringify(preferencias, null, 2);
+        div.style.display = 'block';
+      } else {
+        alert('No hay preferencias guardadas. Cambia algo para guardar.');
+      }
+    }
+
+    function resetearPreferencias() {
+      if (confirm('¿Restaurar preferencias por defecto?')) {
+        localStorage.removeItem('preferenciasUsuario');
+        cargarPreferenciasUsuario();
+      }
+    }
+
+    // ========== CARRITO DE COMPRAS ==========
+    function cargarCarrito() {
+      const carritoGuardado = sessionStorage.getItem('carrito');
+      carrito = carritoGuardado ? JSON.parse(carritoGuardado) : [];
+    }
+
+    function guardarCarrito() {
+      sessionStorage.setItem('carrito', JSON.stringify(carrito));
+    }
+
+    function agregarProducto() {
+      const nombre = document.getElementById('nombre-producto').value.trim();
+      const precio = parseFloat(document.getElementById('precio-producto').value);
+      const cantidad = parseInt(document.getElementById('cantidad-producto').value);
+
+      if (!nombre || !precio || precio < 0 || cantidad < 1) {
+        alert('Completa todos los campos correctamente');
+        return;
+      }
+
+      const producto = {
+        id: Date.now(),
+        nombre: nombre,
+        precio: precio,
+        cantidad: cantidad,
+        subtotal: precio * cantidad
+      };
+
+      carrito.push(producto);
+      guardarCarrito();
+      document.getElementById('nombre-producto').value = '';
+      document.getElementById('precio-producto').value = '';
+      document.getElementById('cantidad-producto').value = '1';
+      actualizarCarrito();
+    }
+
+    function eliminarProducto(id) {
+      carrito = carrito.filter(p => p.id !== id);
+      guardarCarrito();
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById('carrito-items');
+      lista.innerHTML = '';
+
+      if (carrito.length === 0) {
+        lista.innerHTML = '<li style="border-left: none; background: #f8f9fa;"><em>El carrito está vacío</em></li>';
+        document.getElementById('cantidad-items').textContent = '0';
+        document.getElementById('precio-total').textContent = '$0.00';
+        return;
+      }
+
+      let total = 0;
+      carrito.forEach(producto => {
+        total += producto.subtotal;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div>
+            <strong>${producto.nombre}</strong><br>
+            <small>$${producto.precio.toFixed(2)} × ${producto.cantidad} = $${producto.subtotal.toFixed(2)}</small>
+          </div>
+          <div class="list-actions">
+            <button class="btn-danger btn-small" onclick="eliminarProducto(${producto.id})">
+              🗑️ Quitar
+            </button>
+          </div>
+        `;
+        lista.appendChild(li);
+      });
+
+      document.getElementById('cantidad-items').textContent = carrito.length;
+      document.getElementById('precio-total').textContent = '$' + total.toFixed(2);
+    }
+
+    function vaciarCarrito() {
+      if (confirm('¿Vaciar el carrito?')) {
+        carrito = [];
+        sessionStorage.clear();
+        actualizarCarrito();
+      }
+    }
+
+    function procesarCompra() {
+      if (carrito.length === 0) {
+        alert('El carrito está vacío');
+        return;
+      }
+
+      const total = carrito.reduce((sum, p) => sum + p.subtotal, 0);
+      const resumen = document.getElementById('resumen-compra');
+      const texto = document.getElementById('resumen-texto');
+
+      texto.innerHTML = `
+        <strong>Resumen de compra:</strong><br>
+        - Artículos: ${carrito.length}<br>
+        - Total: $${total.toFixed(2)}<br>
+        - Fecha: ${new Date().toLocaleString()}<br>
+        <em>El carrito se vaciará al cerrar esta pestaña.</em>
+      `;
+      resumen.style.display = 'block';
+
+      // Limpiar carrito después de 2 segundos
+      setTimeout(() => {
+        carrito = [];
+        sessionStorage.clear();
+        actualizarCarrito();
+        resumen.style.display = 'none';
+      }, 3000);
+    }
+
+    // ========== ESTADÍSTICAS ==========
+    function registrarVisita() {
+      let visitas = parseInt(localStorage.getItem('visitas')) || 0;
+      visitas++;
+      localStorage.setItem('visitas', visitas);
+      localStorage.setItem('ultimaVisita', new Date().toLocaleString());
+      localStorage.setItem('primeraVisita', localStorage.getItem('primeraVisita') || new Date().toLocaleString());
+    }
+
+    function actualizarEstadisticas() {
+      const visitas = localStorage.getItem('visitas') || '0';
+      const ultimaVisita = localStorage.getItem('ultimaVisita') || '-';
+
+      document.getElementById('visitas-totales').textContent = visitas;
+      document.getElementById('ultima-visita').textContent = ultimaVisita.substring(0, 10);
+
+      // Calcular tamaño
+      let tamanio = 0;
+      for (let key in localStorage) {
+        if (localStorage.hasOwnProperty(key)) {
+          tamanio += localStorage[key].length + key.length;
+        }
+      }
+      const tamanioKB = (tamanio / 1024).toFixed(2);
+      document.getElementById('tamanio-storage').textContent = tamanioKB + ' KB';
+
+      // Detalles
+      let detalles = '<strong>Contenido de localStorage:</strong><br>';
+      for (let key in localStorage) {
+        if (localStorage.hasOwnProperty(key)) {
+          const valor = localStorage.getItem(key);
+          const valorCorto = valor.length > 50 ? valor.substring(0, 50) + '...' : valor;
+          detalles += `<br><strong>${key}:</strong> ${valorCorto}`;
+        }
+      }
+      document.getElementById('detalles-storage').innerHTML = detalles;
+    }
+
+    function registrarBusqueda() {
+      const busqueda = document.getElementById('busqueda').value.trim();
+      if (!busqueda) return;
+
+      let historial = JSON.parse(localStorage.getItem('historialBusquedas')) || [];
+      historial.unshift({
+        texto: busqueda,
+        fecha: new Date().toLocaleString()
+      });
+      historial = historial.slice(0, 10); // Mantener solo las últimas 10
+      localStorage.setItem('historialBusquedas', JSON.stringify(historial));
+      document.getElementById('busqueda').value = '';
+      actualizarHistorial();
+    }
+
+    function actualizarHistorial() {
+      const historial = JSON.parse(localStorage.getItem('historialBusquedas')) || [];
+      const lista = document.getElementById('historial-busquedas');
+      lista.innerHTML = '';
+
+      if (historial.length === 0) {
+        lista.innerHTML = '<li style="border-left: none; background: #f8f9fa;"><em>No hay búsquedas registradas</em></li>';
+        return;
+      }
+
+      historial.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div>
+            <strong>${item.texto}</strong><br>
+            <small style="color: #999;">${item.fecha}</small>
+          </div>
+          <div class="list-actions">
+            <button class="btn-primary btn-small" onclick="repetirBusqueda('${item.texto.replace(/'/g, "\\'")}')" >
+              🔄 Repetir
+            </button>
+            <button class="btn-danger btn-small" onclick="eliminarBusqueda(${index})">
+              🗑️
+            </button>
+          </div>
+        `;
+        lista.appendChild(li);
+      });
+    }
+
+    function eliminarBusqueda(index) {
+      let historial = JSON.parse(localStorage.getItem('historialBusquedas')) || [];
+      historial.splice(index, 1);
+      localStorage.setItem('historialBusquedas', JSON.stringify(historial));
+      actualizarHistorial();
+    }
+
+    function repetirBusqueda(texto) {
+      document.getElementById('busqueda').value = texto;
+      registrarBusqueda();
+    }
+
+    function limpiarHistorial() {
+      if (confirm('¿Limpiar el historial de búsquedas?')) {
+        localStorage.removeItem('historialBusquedas');
+        actualizarHistorial();
+      }
+    }
+
+    function actualizarTiempoSesion() {
+      const ahora = Date.now();
+      const segundos = Math.floor((ahora - tiempoInicio) / 1000);
+      document.getElementById('tiempo-sesion').textContent = segundos + 's';
+    }
+  </script>
+</body>
+</html>

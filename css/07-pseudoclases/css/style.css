@@ -1,0 +1,88 @@
+*{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+ul li {
+    font-size: 20px;
+}
+
+/*Pseudoclase me va a poner todo esto en la primmera de la lista*/
+
+ul li:first-child {/*significa que aplicamos los cambios al primero de la lista*/
+    color: purple;
+    font-weight: bold;
+}
+
+ul li:nth-child(2) {/*significa que seleccionamos el numero dos de la lista*/
+    color: orange;
+    font-weight: bold;  
+}
+
+ul li:last-child {/*significa que aplicamos cambios  al ultimo elemento de la lista*/
+    color: gray;
+    font-weight: bold;
+}
+
+#mi-enlace {
+    font-size: 30px;
+    color: gray;
+}
+/*la siguiente pseudoclase me pone el enlace en color si no se ha visitado nunca*/
+
+#mi-enlace:link {
+    color: red;
+}
+#mi-enlace:visited {
+    color: orange;
+}
+
+.nav_links {
+    background: lightgrey;
+}
+
+/*disparamos un evento target, dirige a una posicion dentro del documento */
+
+.nav_links:target {
+    background: blue;
+}
+
+/*:root la raiz del documento es mas especifico que html{}, lo que hace es generar variables reutilizables en el documento*/
+:root {
+      --blue: #2563eb; 
+}
+
+h1 {
+    color: var(--blue);
+}
+
+/*Pseudoelemento se señala :: */
+
+/*hace que cambie el color si seleccionamos un area*/
+p::selection{
+    background-color: purple;
+
+}
+p::first-line{
+    background-color: brown;
+}
+p::first-letter{
+    background-color: yellow;
+}
+input[type="text"]::placeholder{
+    color: red;
+}
+
+/*con p::after se agrega la imagen al final*/
+p::before {
+  content: '';
+  position: absolute;
+  /*top: 0;
+  left: 0;*/
+  width: 100px;
+  height: 100px;
+
+  background-image: url('../images/Ferrari1.jpg');
+  background-size: cover;    /* o contain */
+  background-position: center;
+  background-repeat: no-repeat;
+}

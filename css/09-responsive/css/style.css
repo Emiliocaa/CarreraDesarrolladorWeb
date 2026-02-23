@@ -1,0 +1,110 @@
+*{
+   margin: 0px;
+   padding: 0px; 
+}
+
+.clearfix {
+    float: none;
+    clear: both;
+}
+
+#container {
+    /*como vamos a utilizar metodo responsive tenemos que trabajar con porcentajes*/
+    width: 70%;
+    background: red;
+    /*centramos el elemento*/
+    margin: 0px auto;/*con esto lo que conseguimos es centrar el elemento*/
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 40px;/*definimos el margen por encima del atributo container*/
+    margin-bottom: 40px;
+}
+
+header{
+    width: 100%;/*es el ancho de header dentro del ancho del contenedor, no de toda la pagina*/
+    height: 150px;/*es el alto dentro del contenedor*/
+    background: lightblue;
+    color: #333;
+    line-height: 150px;
+    text-align: center;
+}
+
+aside {
+    width: 25%;/*es el 25% del 70% de ancho,*/
+    background: #ccc;
+    min-height: 700px;/*es el minimo de alto del area de aside*/
+    float: left;/*hacemos que todos los elementos que continuen al aside floten a la izquierda, es decir article*/
+    text-align: center;
+    line-height: 700px;/*es la altura a la que se posiciona el texto*/
+
+}
+
+#article {
+    width: 75%;
+    min-height: 700px;
+    float: left;
+    background-color: lemonchiffon;
+}
+
+#articles article{
+    width: 25%;
+    min-height: 150px;
+    background: green;
+    color: white;
+    line-height: 150px;
+    text-align: center;
+    border: 2px solid white;
+    float: left;
+    margin: 15px;
+}
+
+/*RESPONSIVE*/
+
+/*@media(max-width: 800px) and (max-height:600px) */
+
+/*desde la anchura opx hasta la anchura 880px*/
+/*con max-width lo que hacemos es que el div que  lo contiene aumente o disminuya y no sea fijo hasta dicho maximo, es decir, el texto que lo contiene es visible y se adapta a la pantalla hasta es max */
+@media(max-width:880px) {
+    #articles article {
+        width: 40%;
+        background:red ;
+    }
+}
+/*con hidden hacemos que todo lo que sobra se oculte*/
+@media(max-width: 664px) {
+    #container {
+       overflow: hidden;
+    }
+    aside {
+        float: none;
+        min-height: auto;/*adapta la altura dependiendo de sus hijos*/
+        line-height: 20px;
+        width: 92%;
+        padding: 19px;
+    }
+    #articles {
+        width: 100%;
+    }
+    #articles article {
+        width: 90%;
+        background:blue ;
+    }
+}
+
+@media(max-widht:543px) {
+    h1{
+        font-size:large ;
+    }
+}
+
+@media(max-width: 468px){
+    #articles article {
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+
+@media(max-width:306px){
+    h1{
+        font-size: 80%;
+    }
+}

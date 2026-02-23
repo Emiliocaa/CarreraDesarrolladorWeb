@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <!--poner este link para q ande bootstrap-->
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <!---------------------------->
+</head>
+<body>
+    <h1>aprendiendo bootstrap con Emilio</h1>
+    <h2>vamos a utilizar esta herramienta para diseñar</h2>
+
+    <!--el container ya de por si es una caja centrada-->
+    <div class="container-fluid">
+        <!--saber que de por si 12 columnas es el maximo-->
+        <!--definir una fila-->
+        <div class="row">
+            <header class="col-12 bg-primary text-white p-2">
+                <h1>aprendiendo bootstrap con Emilio Casañ</h1>
+            </header>
+
+            <nav id="menu" class="col-12 bg-secondary text-white">
+                <!--le digo q voy a tener una fila con 5 columnas de igual tamaño-->
+                <ul class="row w-50">
+                    <li class="col">Inicio</li>
+                    <li class="col">plantilla 1</li>
+                    <li class="col">plantilla 2</li>
+                    <li class="col">plantilla 3</li>
+                    <li class="col">Contacto</li>
+                </ul>
+            </nav>
+            <section class="col-12">
+                <div class="row">
+                    <section class="col-9 border">
+                        <h2>Cajas</h2>
+                        <hr>
+                        <div class="row">
+                            <div class="col bg-primary m-2">
+                                caja1
+                            </div>
+                            <div class="col bg-warning m-2">
+                                caja2
+                            </div>
+                            <div class="col bg-danger m-2">
+                                caja3
+                            </div>   
+                        </div>
+                        <div class="row">
+                            <div class="item col col-lg col-md-12 col-sm-12 bg-primary">
+                                item1
+                            </div>
+                            <div class="item col col-lg col-md-6 bg-warning">
+                                item2
+                            </div>
+                            <div class="item col col-lg col-md-6 bg-danger">
+                                item3
+                            </div>
+                        </div>
+                    </section>
+
+                    <aside class="col-3 border">
+                        <h2>Barra lateral</h2>
+                        <div class="lateral row bg-light">
+                            <div class="late col-4 bg-primary">
+                                numero 1
+                            </div>
+                             <div class="late col-4 bg-success">
+                                numero 2
+                            </div>
+                             <div class="late col-4 bg-warning">
+                                numero 3
+                            </div>
+                             <div class="late col-4 bg-primary order-3">
+                                numero 4
+                            </div>
+                             <div class="late col-4 bg-success order-1">
+                                numero 5
+                            </div>
+                             <div class="late col-4 bg-warning order-2">
+                                numero 6
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                    <!--justify-content-start se alinean hacia la izquierda, center al cento
+                    y al final con end, tambien puedo poner between y around-->
+                    <div class="row mt-5 justify-content-start">
+                        <!--col-3 q va a tener un ancho 16px mas o menos-->
+                        <div class="item col-3 bg-primary m-2">
+                            productoA
+                        </div>
+                        <div class="item col-3 bg-warning">
+                            productoB
+                        </div>
+                    </div>
+
+                    <div class="row ">
+                        <!--col-3 q va a tener un ancho 16px mas o menos-->
+                        <div class="item col-3 bg-primary">
+                            elemento1
+                        </div>
+                        <div class="item col-3 bg-warning">
+                            elemento2
+                        </div>
+                        <div class="item col-3 bg-danger">
+                            elemento3
+                        </div>
+                        <!--offset-1 le da un espacio entre 3 y 4 de una columna-->
+                        <div class="item col-2 bg-danger offset-1">
+                            elemento4
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>   
+<script type="text/javascript" src="jquery/jquery-4.0.0.js"></script>
+<script type="text/javascript" src="bootstrap/js/bootstrap.min.js"></script>
+<!----------------------------->
+
+</html>

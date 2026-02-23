@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="GET">
+        <label for="nom">Ingrese su nombre:</label>
+        <br>
+        <!--<input type="text" value="Escribe tu nombre" id="" name="nombre">-->
+        <br><br>
+        <input type="text" placeholder="Escribe tu nombre" maxlength="8" minlength="1" id="nom" size="20">
+        <br><br>
+        <label for="pass">Ingrese su contraseña:</label>
+        <br>
+        <input type="password" placeholder="Ingrese password" id="pass">
+        <br><br>
+        <label for="email">Ingrese su email:</label>
+        <br>
+        <input type="email" name="email" id="email">
+        <br><br>
+        <label for="edad">Ingrese su edad</label>
+        <br>
+        <input type="number" name="edad" id="edad" min="18" max="135">
+        <br><br>
+        <input type="checkbox" name="sexo" id="" value="masculino">Masculino
+        <input type="checkbox" name="sexo" id="" value="femenino">Femenino
+        <br><br>
+        <input type="radio" name="sexo">Hombre
+        <input type="radio" name="sexo">Mujer
+        <br><br>
+        <input type="button" value="Boton-Enviar">
+        <input type="submit" value="Boton-Submit"><!--este boton envia todos los datos a la misma direccion por el metodo Get que indicamos-->
+        <br><br>
+        <select name="pais" id="">
+            <option value="arg">Argentina</option>
+            <option value="chi">Chile</option>
+            <option value="uru">Uruguay</option>
+            <option value="par">Paraguay</option>
+            <option value="bol">Bolivia</option>
+        </select>
+        <br><br>
+        <input type="color" name="color" id="">
+        <br><br>
+        <input type="range" name="rango" id="">
+        <br><br>
+                <!-- Ejemplo de checkbox para seleccionar intereses -->
+        <fieldset>
+          <legend>Selecciona tus intereses</legend>
+          <input type="checkbox" id="musica" name="intereses" value="musica">
+          <label for="musica">Música</label>
+          <input type="checkbox" id="deporte" name="intereses" value="deporte">
+          <label for="deporte">Deporte</label>
+          <input type="checkbox" id="lectura" name="intereses" value="lectura">
+          <label for="lectura">Lectura</label>
+          <input type="checkbox" id="viajes" name="intereses" value="viajes">
+          <label for="viajes">Viajes</label>
+        </fieldset>
+        <br>
+        <!-- Puedes seleccionar uno o varios intereses. El atributo value define el valor enviado. -->
+
+        <!-- Ejemplo de agrupación con fieldset y legend -->
+        <fieldset>
+          <legend>Datos personales</legend>
+          <label for="nombre2">Nombre:</label>
+          <input type="text" id="nombre2" name="nombre2" required>
+          <br><br>
+          <label for="edad2">Edad:</label>
+          <input type="number" id="edad2" name="edad2" min="1" max="120">
+        </fieldset>
+        <br>
+        <!-- Fieldset agrupa campos relacionados y legend pone un título al grupo -->
+
+        <!-- Ejemplo de datalist para sugerencias de autocompletado -->
+        <label for="fruta">Elige una fruta (con sugerencias):</label>
+        <input list="frutas" id="fruta" name="fruta">
+        <datalist id="frutas">
+          <option value="Manzana">
+          <option value="Banana">
+          <option value="Naranja">
+          <option value="Pera">
+        </datalist>
+        <br>
+        <!-- Datalist permite mostrar opciones sugeridas mientras escribes -->
+                <br><br>
+        <!-- Área de texto para mensajes largos -->
+        <label for="mensaje">Mensaje:</label>
+        <br>
+        <textarea id="mensaje" name="mensaje" rows="4" cols="30" placeholder="Escribe tu mensaje aquí..."></textarea>
+        <br><br>
+        
+        <!-- Selector de fecha y hora -->
+        <label for="fecha">Selecciona una fecha:</label>
+        <input type="date" id="fecha" name="fecha">
+        <br><br>
+        <label for="hora">Selecciona una hora:</label>
+        <input type="time" id="hora" name="hora">
+        <br><br>
+        <label for="fechahora">Fecha y hora local:</label>
+        <input type="datetime-local" id="fechahora" name="fechahora">
+        <br><br>
+        
+        <!-- Subida de archivos -->
+        <label for="archivo">Sube un archivo:</label>
+        <input type="file" id="archivo" name="archivo">
+        <br><br>
+        
+        <!-- Lista de sugerencias con datalist -->
+        <label for="ciudad">Ciudad (con sugerencias):</label>
+        <input list="ciudades" id="ciudad" name="ciudad">
+        <datalist id="ciudades">
+          <option value="Buenos Aires">
+          <option value="Córdoba">
+          <option value="Rosario">
+          <option value="Mendoza">
+        </datalist>
+        <br><br>
+        
+        <!-- Campo oculto (hidden) -->
+        <input type="hidden" name="referencia" value="curso-html">
+        <!-- Este campo no se ve, pero se envía con el formulario -->
+        
+        <!-- Validación con required y pattern -->
+        <label for="telefono">Teléfono (solo números, obligatorio):</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="123-45-678"
+  pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}">
+        <br><br>
+        
+        <!-- Botón de reset para limpiar el formulario -->
+        <input type="reset" value="Limpiar formulario">
+
+        <!-- Ejemplo de input type='image' para enviar el formulario con una imagen como botón -->
+        <label>Enviar con imagen:</label>
+        <input type="image" src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png" alt="Enviar" width="40" height="40">
+        <br><br>
+        <!-- El formulario se envía al hacer clic en la imagen -->
+
+        <!-- Ejemplo de input type='number' para valores numéricos -->
+        <label for="cantidad">Cantidad (número):</label>
+        <input type="number" id="cantidad" name="cantidad" min="1" max="100" step="1" value="1">
+        <br><br>
+
+        <!-- Ejemplo de input type='range' para seleccionar un valor en un rango -->
+        <label for="volumen">Volumen:</label>
+        <input type="range" id="volumen" name="volumen" min="0" max="10" value="5">
+        <br><br>
+
+        <!-- Ejemplo de input type='search' para búsquedas -->
+        <label for="busqueda">Buscar:</label>
+        <input type="search" id="busqueda" name="busqueda" placeholder="Buscar...">
+        <br><br>
+        <!-- Cada tipo de input tiene un comportamiento y validación específica -->
+
+
+
+
+    </form>
+    
+</body>
+</html>

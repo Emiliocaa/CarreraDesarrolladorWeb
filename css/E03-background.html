@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todas las Variantes de Background</title>
+    <link rel="stylesheet" href="E03-background.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1>Guía Completa de Background en CSS</h1>
+        <p>Explora todas las propiedades y variantes de background</p>
+    </header>
+
+    <main class="container">
+        
+        <!-- 1. Background Color -->
+        <section class="example">
+            <h2>1. Background Color</h2>
+            <div class="bg-color-example">
+                <p>Color de fondo sólido</p>
+            </div>
+            <code>background-color: #3498db;</code>
+        </section>
+
+        <!-- 2. Background Image Simple -->
+        <section class="example">
+            <h2>2. Background Image (Simple)</h2>
+            <div class="bg-image-simple">
+                <p>Imagen de fondo repetida</p>
+            </div>
+            <code>background-image: url(...); background-repeat: repeat;</code>
+        </section>
+
+        <!-- 3. Background Repeat X -->
+        <section class="example">
+            <h2>3. Background Repeat-X</h2>
+            <div class="bg-repeat-x">
+                <p>Imagen repetida solo horizontalmente</p>
+            </div>
+            <code>background-repeat: repeat-x;</code>
+        </section>
+
+        <!-- 4. Background Repeat Y -->
+        <section class="example">
+            <h2>4. Background Repeat-Y</h2>
+            <div class="bg-repeat-y">
+                <p>Imagen repetida solo verticalmente</p>
+            </div>
+            <code>background-repeat: repeat-y;</code>
+        </section>
+
+        <!-- 5. Background No-Repeat -->
+        <section class="example">
+            <h2>5. Background No-Repeat</h2>
+            <div class="bg-no-repeat">
+                <p>Imagen sin repetir</p>
+            </div>
+            <code>background-repeat: no-repeat;</code>
+        </section>
+
+        <!-- 6. Background Position Center -->
+        <section class="example">
+            <h2>6. Background Position (Center)</h2>
+            <div class="bg-position-center">
+                <p>Imagen centrada</p>
+            </div>
+            <code>background-position: center;</code>
+        </section>
+
+        <!-- 7. Background Position Top Left -->
+        <section class="example">
+            <h2>7. Background Position (Top Left)</h2>
+            <div class="bg-position-topleft">
+                <p>Imagen en esquina superior izquierda</p>
+            </div>
+            <code>background-position: top left;</code>
+        </section>
+
+        <!-- 8. Background Position Bottom Right -->
+        <section class="example">
+            <h2>8. Background Position (Bottom Right)</h2>
+            <div class="bg-position-bottomright">
+                <p>Imagen en esquina inferior derecha</p>
+            </div>
+            <code>background-position: bottom right;</code>
+        </section>
+
+        <!-- 9. Background Size Cover -->
+        <section class="example">
+            <h2>9. Background Size (Cover)</h2>
+            <div class="bg-size-cover">
+                <p>Imagen ajustada cubriendo todo el contenedor</p>
+            </div>
+            <code>background-size: cover;</code>
+        </section>
+
+        <!-- 10. Background Size Contain -->
+        <section class="example">
+            <h2>10. Background Size (Contain)</h2>
+            <div class="bg-size-contain">
+                <p>Imagen completamente visible dentro del contenedor</p>
+            </div>
+            <code>background-size: contain;</code>
+        </section>
+
+        <!-- 11. Background Size Custom -->
+        <section class="example">
+            <h2>11. Background Size (Custom - 200px 150px)</h2>
+            <div class="bg-size-custom">
+                <p>Imagen con tamaño personalizado</p>
+            </div>
+            <code>background-size: 200px 150px;</code>
+        </section>
+
+        <!-- 12. Background Attachment Fixed -->
+        <section class="example">
+            <h2>12. Background Attachment (Fixed)</h2>
+            <div class="bg-attachment-fixed">
+                <p>Efecto parallax - la imagen se fija</p>
+                <div style="height: 50px; background: rgba(255,255,255,0.9); padding: 10px; margin-top: 50px;">
+                    Scroll aquí para ver el efecto parallax
+                </div>
+            </div>
+            <code>background-attachment: fixed;</code>
+        </section>
+
+        <!-- 13. Background Attachment Scroll -->
+        <section class="example">
+            <h2>13. Background Attachment (Scroll)</h2>
+            <div class="bg-attachment-scroll">
+                <p>La imagen se desplaza con el contenido</p>
+            </div>
+            <code>background-attachment: scroll; (por defecto)</code>
+        </section>
+
+        <!-- 14. Gradiente Lineal -->
+        <section class="example">
+            <h2>14. Gradiente Lineal</h2>
+            <div class="gradient-linear">
+                <p>Gradiente lineal de izquierda a derecha</p>
+            </div>
+            <code>background: linear-gradient(to right, #ff6b6b, #4ecdc4);</code>
+        </section>
+
+        <!-- 15. Gradiente Lineal Vertical -->
+        <section class="example">
+            <h2>15. Gradiente Lineal Vertical</h2>
+            <div class="gradient-linear-vertical">
+                <p>Gradiente lineal de arriba a abajo</p>
+            </div>
+            <code>background: linear-gradient(to bottom, #667eea, #764ba2);</code>
+        </section>
+
+        <!-- 16. Gradiente Lineal Diagonal -->
+        <section class="example">
+            <h2>16. Gradiente Lineal Diagonal</h2>
+            <div class="gradient-linear-diagonal">
+                <p>Gradiente lineal diagonal</p>
+            </div>
+            <code>background: linear-gradient(45deg, #f093fb, #f5576c);</code>
+        </section>
+
+        <!-- 17. Gradiente Lineal con Paradas -->
+        <section class="example">
+            <h2>17. Gradiente con Paradas de Color</h2>
+            <div class="gradient-stops">
+                <p>Gradiente con puntos de color específicos</p>
+            </div>
+            <code>background: linear-gradient(to right, red 0%, yellow 25%, green 50%, blue 75%, purple 100%);</code>
+        </section>
+
+        <!-- 18. Gradiente Radial -->
+        <section class="example">
+            <h2>18. Gradiente Radial</h2>
+            <div class="gradient-radial">
+                <p>Gradiente radial desde el centro</p>
+            </div>
+            <code>background: radial-gradient(circle, #ff6b6b, #4ecdc4);</code>
+        </section>
+
+        <!-- 19. Gradiente Radial Elipse -->
+        <section class="example">
+            <h2>19. Gradiente Radial (Elipse)</h2>
+            <div class="gradient-radial-ellipse">
+                <p>Gradiente radial en forma de elipse</p>
+            </div>
+            <code>background: radial-gradient(ellipse, #667eea, #764ba2);</code>
+        </section>
+
+        <!-- 20. Múltiples Fondos -->
+        <section class="example">
+            <h2>20. Múltiples Fondos</h2>
+            <div class="multi-background">
+                <p>Gradiente + Imagen combinados</p>
+            </div>
+            <code>background-image: linear-gradient(...), url(...);</code>
+        </section>
+
+        <!-- 21. Background Clip -->
+        <section class="example">
+            <h2>21. Background Clip (Text)</h2>
+            <div class="bg-clip-text">
+                <p>Fondo recortado al texto</p>
+            </div>
+            <code>background-clip: text;</code>
+        </section>
+
+        <!-- 22. Background Origin -->
+        <section class="example">
+            <h2>22. Background Origin</h2>
+            <div class="bg-origin-example">
+                <p>El fondo comienza desde el padding</p>
+            </div>
+            <code>background-origin: padding-box | border-box | content-box;</code>
+        </section>
+
+        <!-- 23. Shorthand Background -->
+        <section class="example">
+            <h2>23. Propiedad Shorthand Background</h2>
+            <div class="bg-shorthand">
+                <p>Todas las propiedades en una línea</p>
+            </div>
+            <code>background: url(...) no-repeat center / cover #ddd;</code>
+        </section>
+
+        <!-- 24. Background Blend Mode -->
+        <section class="example">
+            <h2>24. Background Blend Mode</h2>
+            <div class="bg-blend-multiply">
+                <p>Modo de fusión multiply</p>
+            </div>
+            <code>background-blend-mode: multiply;</code>
+        </section>
+
+        <!-- 25. Combinación Completa -->
+        <section class="example">
+            <h2>25. Ejemplo Completo (Combinación de todas)</h2>
+            <div class="bg-complete">
+                <h3>Header Profesional</h3>
+                <p>Imagen + Gradiente + Attachment Fixed</p>
+            </div>
+            <code>Combinación de image, gradient, position, size y attachment</code>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Guía de Background CSS - Carrera Desarrollador Web</p>
+    </footer>
+</body>
+</html>
